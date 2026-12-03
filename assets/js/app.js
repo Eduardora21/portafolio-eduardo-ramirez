@@ -381,6 +381,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProjects('all');
   initSpotlight();
   
-  appendTerminalLine(`<p class="text-slate-400">Sistema listo. <span class="text-cyber-neon">6 proyectos</span> indexados (incluyendo <span class="text-white">Dunder Mifflin IT</span> y <span class="text-white">Vita Sanctorum</span>).</p>`);
-  appendTerminalLine(`<p class="text-slate-500">Haz clic en cualquier proyecto para abrir su galería o escribe <span class="text-cyber-neon">ayuda</span>.</p>`);
+  appendTerminalLine(`<p class="text-slate-300">Workspace inicializado • <span class="text-cyber-neon">6 proyectos</span> cargados en memoria.</p>`);
+  appendTerminalLine(`<p class="text-slate-500">Escribe <span class="text-cyber-neon">ayuda</span> para ver los comandos disponibles o selecciona un proyecto.</p>`);
 });
