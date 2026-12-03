@@ -1,129 +1,11 @@
-// ==========================================
-// 1. BASE DE DATOS DE PROYECTOS Y ARQUITECTURA
-// ==========================================
-const projectsData = [
-  {
-    id: 'vita-sanctorum',
-    title: 'Vita Sanctorum',
-    subtitle: 'Plataforma Web del Santoral Católico + Gemini AI',
-    featured: true,
-    categories: ['php', 'ai'],
-    image: 'assets/img/index.png',
-    liveUrl: 'https://vita-sanctorum.kesug.com/',
-    repoUrl: null,
-    summary: 'Plataforma web para consultar biografías, festividades y patronazgos de santos, con panel administrativo CRUD e integración de Gemini AI para reflexiones.',
-    tags: ['PHP 8', 'MySQL (PDO)', 'JavaScript', 'CSS3', 'Gemini API'],
-    architecture: [
-      'Frontend (HTML/CSS/JS) solicita reflexión espiritual vía Fetch API',
-      'Endpoint PHP actúa como proxy seguro ocultando la API Key',
-      'Conexión a Google Gemini AI para generar contenido contextual',
-      'Persistencia en MySQL mediante consultas preparadas PDO'
-    ],
-    highlights: [
-      'Protección de credenciales mediante endpoint intermedio en PHP.',
-      'Panel administrativo con control de sesiones y gestión de imágenes.',
-      'Consultas parametrizadas con PDO para prevenir inyección SQL.'
-    ]
-  },
-  {
-    id: 'reciclaje-cartago',
-    title: 'Gestión de Reciclaje - Cartago',
-    subtitle: 'Sistema Municipal de Recolección de Residuos',
-    featured: false,
-    categories: ['php'],
-    image: 'assets/img/reciclaje_cartago.png',
-    liveUrl: 'https://reciclajecartago.great-site.net/',
-    repoUrl: null,
-    summary: 'Plataforma web municipal para el registro de solicitudes ciudadanas de recolección de residuos valorizables y seguimiento administrativo en el cantón de Cartago.',
-    tags: ['PHP', 'MySQL (PDO)', 'JavaScript', 'Bootstrap'],
-    architecture: [
-      'Portal ciudadano para registro y clasificación de materiales reciclables',
-      'Validación de cobertura geográfica delimitada al cantón de Cartago',
-      'Base de datos relacional MySQL para trazabilidad de estados',
-      'Panel administrativo para gestión de rutas y atención de solicitudes'
-    ],
-    highlights: [
-      'Delimitación funcional basada en requerimientos municipales reales.',
-      'Flujo estructurado de estados (Pendiente, Programada, Recolectada).',
-      'Interfaz responsiva accesible desde dispositivos móviles.'
-    ]
-  },
-  {
-    id: 'contratista',
-    title: 'Sitio Web para Contratista',
-    subtitle: 'Portafolio Dinámico & Gestor Administrativo',
-    featured: false,
-    categories: ['php'],
-    image: 'assets/img/contratista.jpg',
-    liveUrl: 'https://ramirez-contratista.great-site.net/',
-    repoUrl: null,
-    summary: 'Aplicación web corporativa con autenticación administrativa y gestión de obras civiles con carga de imágenes usando transacciones SQL.',
-    tags: ['PHP', 'MySQL (PDO)', 'Transacciones', 'CSS3'],
-    architecture: [
-      'Galería pública dinámica alimentada desde base de datos MySQL',
-      'Módulo de autenticación con hashing seguro de contraseñas',
-      'Transacciones PDO (beginTransaction / commit / rollBack)',
-      'Sincronización atómica entre subida de archivos y registros SQL'
-    ],
-    highlights: [
-      'Uso de transacciones para evitar registros huérfanos si falla la imagen.',
-      'CRUD completo para publicar, editar o archivar proyectos realizados.'
-    ]
-  },
-  {
-    id: 'invictus-dashboard',
-    title: 'Dashboard Deportivo - Invictus',
-    subtitle: 'Sistema Full-Stack de Gestión de Club Deportivo',
-    featured: false,
-    categories: ['node'],
-    image: 'assets/img/dashboard.jpg',
-    liveUrl: null,
-    repoUrl: 'https://github.com/Eduardora21/invictus-dashboard',
-    summary: 'Sistema web Full-Stack para la administración integral de un club de fútbol: plantilla, inventario, pagos y pizarra táctica mediante API REST.',
-    tags: ['Node.js', 'Express.js', 'MySQL', 'API REST', 'Bootstrap'],
-    architecture: [
-      'Cliente SPA responsivo consumiendo endpoints RESTful vía Fetch',
-      'Servidor backend en Node.js + Express con arquitectura modular',
-      'Capa de datos relacional en MySQL para jugadores, cuotas e inventario',
-      'Módulo interactivo de pizarra táctica en frontend'
-    ],
-    highlights: [
-      'Separación clara entre frontend y API REST en Node/Express.',
-      'Control financiero de mensualidades e inventario deportivo.'
-    ]
-  },
-  {
-    id: 'english-quest',
-    title: 'English Quest',
-    subtitle: 'Plataforma Educativa Gamificada para Niños',
-    featured: false,
-    categories: ['php', 'ai'],
-    image: 'assets/img/english-quest.jpg',
-    liveUrl: null,
-    repoUrl: 'https://github.com/Eduardora21/english-quest',
-    summary: 'Plataforma web gamificada para aprendizaje de inglés infantil con control de roles, sistema de XP, niveles, vidas y progreso dinámico.',
-    tags: ['PHP (PDO)', 'MySQL', 'Gamificación', 'CSS3'],
-    architecture: [
-      'Control de acceso basado en roles (Estudiante / Administrador)',
-      'Motor de gamificación: cálculo de experiencia (XP), niveles y vidas',
-      'Persistencia en tiempo real del avance por lección en MySQL',
-      'Interfaz visual amigable enfocada en retención infantil'
-    ],
-    highlights: [
-      'Lógica de progresión por niveles y penalización/recuperación de vidas.',
-      'Arquitectura backend limpia en PHP con PDO.'
-    ]
-  }
-];
-
-// ==========================================
-// 2. RENDERIZADO DE TARJETAS Y FILTROS
-// ==========================================
+// =========================================================================
+// 1. RENDERIZADO DE TARJETAS Y FILTROS (Consume projectsData de projects-data.js)
+// =========================================================================
 const projectsGrid = document.getElementById('projects-grid');
 const filterButtons = document.querySelectorAll('.filter-btn');
 
 function renderProjects(filter = 'all') {
-  if (!projectsGrid) return;
+  if (!projectsGrid || typeof projectsData === 'undefined') return;
 
   const filtered = filter === 'all'
     ? projectsData
@@ -138,20 +20,25 @@ function renderProjects(filter = 'all') {
            Sitio en vivo <span>↗</span>
          </a>`
       : `<a href="${project.repoUrl}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-purple-400 hover:underline font-bold">
-           Código en GitHub <span>→</span>
+           GitHub <span>↗</span>
          </a>`;
 
     return `
       <article class="spotlight-card bg-cyber-card border border-white/10 hover:border-cyber-neon/50 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between group ${isFeaturedClass}">
         <div>
-          <div class="${imageHeightClass} bg-black/70 overflow-hidden border-b border-white/10 relative">
-            <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
-            ${project.featured ? '<span class="absolute top-3 left-3 bg-black/85 backdrop-blur-md border border-cyber-neon/50 text-cyber-neon font-mono text-[10px] px-2.5 py-1 rounded-full">★ Proyecto Destacado</span>' : ''}
-          </div>
+          <a href="proyecto.html?id=${project.id}" class="block ${imageHeightClass} bg-black/70 overflow-hidden border-b border-white/10 relative">
+            <img src="${project.cover}" alt="${project.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            ${project.featured ? '<span class="absolute top-3 left-3 bg-black/85 backdrop-blur-md border border-cyber-neon/50 text-cyber-neon font-mono text-[10px] px-2.5 py-1 rounded-full">★ Proyecto Estelar</span>' : ''}
+            <span class="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md border border-white/15 text-slate-200 font-mono text-[10px] px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+              Ver ${project.gallery.length} fotos y detalles →
+            </span>
+          </a>
           
           <div class="p-6 space-y-3">
             <div>
-              <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyber-neon transition-colors">${project.title}</h3>
+              <a href="proyecto.html?id=${project.id}" class="inline-block">
+                <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyber-neon transition-colors">${project.title}</h3>
+              </a>
               <p class="font-mono text-[11px] text-slate-400 mt-0.5">${project.subtitle}</p>
             </div>
             
@@ -165,15 +52,27 @@ function renderProjects(filter = 'all') {
           </div>
         </div>
 
-        <div class="px-6 py-4 bg-white/[0.02] border-t border-white/10 flex items-center justify-between gap-4">
-          ${actionLink}
-          <button onclick="openProjectDrawer('${project.id}')" class="font-mono text-xs bg-white/5 hover:bg-cyber-neon/15 text-slate-200 hover:text-cyber-neon border border-white/10 hover:border-cyber-neon/40 px-3 py-1.5 rounded-lg transition-all">
+        <div class="px-6 py-4 bg-white/[0.02] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-4">
+            ${actionLink}
+            <a href="proyecto.html?id=${project.id}" class="inline-flex items-center gap-1 text-xs font-mono text-slate-300 hover:text-white transition-colors">
+              Galería (${project.gallery.length})
+            </a>
+          </div>
+          <button data-drawer-id="${project.id}" class="open-drawer-btn font-mono text-xs bg-white/5 hover:bg-cyber-neon/15 text-slate-200 hover:text-cyber-neon border border-white/10 hover:border-cyber-neon/40 px-3 py-1.5 rounded-lg transition-all">
             Ver arquitectura →
           </button>
         </div>
       </article>
     `;
   }).join('');
+
+  // Vincular botones del Drawer dinámicamente
+  document.querySelectorAll('.open-drawer-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openProjectDrawer(btn.getAttribute('data-drawer-id'));
+    });
+  });
 
   initSpotlight();
 }
@@ -186,60 +85,64 @@ filterButtons.forEach(btn => {
   });
 });
 
-// ==========================================
-// 3. DRAWER DE ARQUITECTURA DE PROYECTO
-// ==========================================
+// =========================================================================
+// 2. DRAWER LATERAL RESUMIDO (VISTA RÁPIDA DE ARQUITECTURA)
+// =========================================================================
 const drawer = document.getElementById('project-drawer');
 const drawerBackdrop = document.getElementById('project-drawer-backdrop');
 const drawerContent = document.getElementById('drawer-content');
 
 function openProjectDrawer(projectId) {
+  if (typeof projectsData === 'undefined') return;
   const project = projectsData.find(p => p.id === projectId);
   if (!project) return;
 
-  const primaryBtn = project.liveUrl
-    ? `<a href="${project.liveUrl}" target="_blank" class="flex-1 text-center bg-cyber-neon text-black font-bold py-2.5 px-4 rounded-xl text-xs font-mono hover:bg-sky-300 transition-colors">Abrir Aplicación en Vivo ↗</a>`
-    : `<a href="${project.repoUrl}" target="_blank" class="flex-1 text-center bg-purple-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs font-mono hover:bg-purple-400 transition-colors">Ver Repositorio GitHub ↗</a>`;
+  const secondaryLink = project.liveUrl
+    ? `<a href="${project.liveUrl}" target="_blank" class="text-center bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-bold py-2.5 px-4 rounded-xl text-xs font-mono transition-colors">Demo en Vivo ↗</a>`
+    : `<a href="${project.repoUrl}" target="_blank" class="text-center bg-white/5 hover:bg-white/10 text-purple-300 border border-purple-500/30 font-bold py-2.5 px-4 rounded-xl text-xs font-mono transition-colors">GitHub ↗</a>`;
 
   drawerContent.innerHTML = `
     <div class="flex items-center justify-between border-b border-white/10 pb-4">
-      <span class="font-mono text-xs text-cyber-neon">FICHA TÉCNICA // ${project.id.toUpperCase()}</span>
-      <button onclick="closeProjectDrawer()" class="text-slate-400 hover:text-white font-mono text-sm px-2.5 py-1 rounded-lg bg-white/5">✕ Cerrar</button>
+      <span class="font-mono text-xs text-cyber-neon">RESUMEN TÉCNICO // ${project.id.toUpperCase()}</span>
+      <button id="btn-close-drawer" class="text-slate-400 hover:text-white font-mono text-sm px-2.5 py-1 rounded-lg bg-white/5">✕ Cerrar</button>
     </div>
 
-    <div class="rounded-xl overflow-hidden border border-white/10 h-48 bg-black">
-      <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover object-top">
+    <div class="rounded-xl overflow-hidden border border-white/10 h-44 bg-black">
+      <img src="${project.cover}" alt="${project.title}" class="w-full h-full object-cover object-top">
     </div>
 
-    <div class="space-y-2">
-      <h3 class="text-2xl font-bold text-white">${project.title}</h3>
+    <div class="space-y-1.5">
+      <h3 class="text-xl font-bold text-white">${project.title}</h3>
       <p class="text-xs font-mono text-purple-400">${project.subtitle}</p>
-      <p class="text-sm text-slate-300 leading-relaxed pt-1">${project.summary}</p>
     </div>
 
-    <div class="space-y-3">
-      <h4 class="font-mono text-xs font-bold text-cyber-neon uppercase tracking-wider">Flujo &amp; Arquitectura</h4>
+    <div class="space-y-2.5">
+      <h4 class="font-mono text-xs font-bold text-cyber-neon uppercase tracking-wider">Arquitectura Clave</h4>
       <div class="space-y-2">
-        ${project.architecture.map((step, i) => `
-          <div class="flex items-start gap-3 p-3 rounded-xl bg-black/50 border border-white/10 text-xs">
+        ${project.drawerSummary.architecture.map((step, i) => `
+          <div class="flex items-start gap-3 p-2.5 rounded-xl bg-black/50 border border-white/10 text-xs">
             <span class="font-mono font-bold text-cyber-neon">0${i + 1}</span>
-            <span class="text-slate-200">${step}</span>
+            <span class="text-slate-200 leading-relaxed">${step}</span>
           </div>
         `).join('')}
       </div>
     </div>
 
-    <div class="space-y-2">
-      <h4 class="font-mono text-xs font-bold text-emerald-400 uppercase tracking-wider">Aspectos Técnicos Resueltos</h4>
-      <ul class="space-y-1.5 text-xs text-slate-300 list-disc list-inside">
-        ${project.highlights.map(item => `<li>${item}</li>`).join('')}
-      </ul>
+    <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-200 leading-relaxed">
+      <strong class="font-mono text-emerald-400 block mb-1">Punto Destacado:</strong>
+      ${project.drawerSummary.highlight}
     </div>
 
-    <div class="pt-4 border-t border-white/10 flex gap-3">
-      ${primaryBtn}
+    <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+      <a href="proyecto.html?id=${project.id}" class="flex-1 text-center bg-cyber-neon hover:bg-sky-300 text-black font-bold py-2.5 px-4 rounded-xl text-xs font-mono transition-colors shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+        Abrir ficha completa (${project.gallery.length} fotos) →
+      </a>
+      ${secondaryLink}
     </div>
   `;
+
+  const closeBtn = document.getElementById('btn-close-drawer');
+  if (closeBtn) closeBtn.addEventListener('click', closeProjectDrawer);
 
   drawerBackdrop.classList.remove('hidden');
   setTimeout(() => {
@@ -256,13 +159,17 @@ function closeProjectDrawer() {
   }, 300);
 }
 
+if (drawerBackdrop) {
+  drawerBackdrop.addEventListener('click', closeProjectDrawer);
+}
+
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeProjectDrawer();
 });
 
-// ==========================================
-// 4. CONSOLA INTERACTIVA CON HISTORIAL Y TAB
-// ==========================================
+// =========================================================================
+// 3. CONSOLA INTERACTIVA CON HISTORIAL Y AUTOCOMPLETADO TAB
+// =========================================================================
 const terminalScreen = document.getElementById('terminal-screen');
 const commandInput = document.getElementById('command-input');
 let commandHistory = [];
@@ -271,8 +178,8 @@ let historyIndex = -1;
 const availableCommands = [
   'ayuda', 'sobre-mi', 'proyectos', 'arquitectura',
   'habilidades', 'certificaciones', 'limpiar',
-  'ver vita-sanctorum', 'ver reciclaje-cartago', 'ver contratista',
-  'ver invictus-dashboard', 'ver english-quest'
+  'ver dunder-mifflin', 'ver vita-sanctorum', 'ver reciclaje-cartago',
+  'ver contratista', 'ver english-quest', 'ver invictus-dashboard'
 ];
 
 const staticCommands = {
@@ -280,11 +187,11 @@ const staticCommands = {
     <div class="text-slate-300 space-y-1">
       <p class="text-emerald-400 font-bold">Comandos disponibles:</p>
       <p>• <span class="text-cyber-neon">sobre-mi</span>            - Resumen profesional y enfoque técnico</p>
-      <p>• <span class="text-cyber-neon">proyectos</span>           - Lista de los 5 proyectos desarrollados</p>
-      <p>• <span class="text-cyber-neon">ver &lt;proyecto&gt;</span>      - Abre la ficha de arquitectura (ej: <span class="text-purple-400">ver vita-sanctorum</span>)</p>
-      <p>• <span class="text-cyber-neon">arquitectura</span>        - Resumen de patrones en PHP y Bases de Datos</p>
+      <p>• <span class="text-cyber-neon">proyectos</span>           - Lista de los 6 proyectos desarrollados</p>
+      <p>• <span class="text-cyber-neon">ver &lt;proyecto&gt;</span>      - Abre el resumen técnico (ej: <span class="text-purple-400">ver dunder-mifflin</span>)</p>
+      <p>• <span class="text-cyber-neon">arquitectura</span>        - Patrones en PHP, Oracle PL/SQL y MySQL</p>
       <p>• <span class="text-cyber-neon">habilidades</span>         - Stack tecnológico completo</p>
-      <p>• <span class="text-cyber-neon">certificaciones</span>     - Credenciales Cisco e idioma</p>
+      <p>• <span class="text-cyber-neon">certificaciones</span>     - Credenciales Cisco, Scrum e idioma</p>
       <p>• <span class="text-rose-400">limpiar</span>             - Limpia la terminal</p>
     </div>
   `,
@@ -292,33 +199,33 @@ const staticCommands = {
     <div class="text-slate-300 space-y-1">
       <p class="text-emerald-400 font-bold">[PERFIL PROFESIONAL]</p>
       <p>Soy Eduardo Ramírez, estudiante de Ingeniería en Sistemas de la Computación (Universidad Fidélitas).</p>
-      <p>Mi enfoque principal está en el desarrollo backend con PHP (PDO), modelado y gestión de bases de datos relacionales (MySQL / PostgreSQL), y creación de interfaces web limpias con JavaScript y CSS.</p>
+      <p>Me especializo en arquitectura MVC con PHP 8 (PDO / OCI8), bases de datos relacionales (MySQL / Oracle PL/SQL / PostgreSQL), JavaScript y CSS moderno.</p>
     </div>
   `,
   'proyectos': `
     <div class="text-slate-300 space-y-1.5">
-      <p class="text-emerald-400 font-bold">[5 PROYECTOS EN PORTAFOLIO]</p>
-      <p>1. <span class="text-white font-bold">Vita Sanctorum</span> — PHP 8, MySQL (PDO), JS, CSS3, Gemini AI API</p>
-      <p>2. <span class="text-white font-bold">Gestión de Reciclaje - Cartago</span> — PHP, MySQL (PDO), Bootstrap</p>
-      <p>3. <span class="text-white font-bold">Sitio Web Contratista</span> — PHP, MySQL (PDO), Transacciones</p>
-      <p>4. <span class="text-white font-bold">Dashboard Deportivo Invictus</span> — API REST, MySQL, JavaScript</p>
+      <p class="text-emerald-400 font-bold">[6 PROYECTOS EN PORTAFOLIO]</p>
+      <p>1. <span class="text-white font-bold">Dunder Mifflin IT</span> — PHP 8 (OCI8), Oracle PL/SQL, MVC 4 Capas, Gemini AI</p>
+      <p>2. <span class="text-white font-bold">Vita Sanctorum</span> — PHP 8, MySQL (PDO), JS, CSS3, Gemini AI API</p>
+      <p>3. <span class="text-white font-bold">Gestión de Reciclaje - Cartago</span> — PHP (PDO), MySQL, Leaflet.js, CSRF</p>
+      <p>4. <span class="text-white font-bold">Sitio Web Contratista</span> — PHP, MySQL (PDO), Transacciones SQL</p>
       <p>5. <span class="text-white font-bold">English Quest</span> — PHP (PDO), MySQL, Sistema Gamificado</p>
-      <p class="text-slate-400 pt-1">Tip: escribe <span class="text-cyber-neon">ver reciclaje-cartago</span> o <span class="text-cyber-neon">ver vita-sanctorum</span> para inspeccionar su arquitectura.</p>
+      <p>6. <span class="text-white font-bold">Dashboard Deportivo Invictus</span> — API REST, MySQL, JavaScript</p>
+      <p class="text-slate-400 pt-1">Tip: escribe <span class="text-cyber-neon">ver dunder-mifflin</span> para abrir su resumen técnico.</p>
     </div>
   `,
   'arquitectura': `
     <div class="text-slate-300 space-y-1">
       <p class="text-emerald-400 font-bold">[ARQUITECTURA &amp; BASES DE DATOS]</p>
-      <p>• Seguridad SQL mediante consultas preparadas PDO y transacciones atómicas.</p>
-      <p>• Diseño de esquemas relacionales normalizados en MySQL y PostgreSQL.</p>
-      <p>• Protección de API Keys delegando llamadas externas (como Gemini AI) desde endpoints en PHP.</p>
-      <p>• Separación modular de estilos CSS y lógica JavaScript en el cliente.</p>
+      <p>• Encapsulamiento en paquetes Oracle PL/SQL (SYS_REFCURSOR, variables bind) y PDO en MySQL.</p>
+      <p>• Seguridad mediante RBAC, control de sesiones, tokens CSRF y hashing BCRYPT.</p>
+      <p>• Protección de API Keys delegando llamadas a Gemini AI desde endpoints en PHP.</p>
     </div>
   `,
   'habilidades': `
     <div class="text-slate-300 space-y-1">
       <p class="text-emerald-400 font-bold">[STACK TECNOLÓGICO]</p>
-      <p>• <span class="text-white">Backend &amp; Datos:</span> PHP 8 (PDO), MySQL, PostgreSQL, SQL, Java</p>
+      <p>• <span class="text-white">Backend &amp; Datos:</span> PHP 8 (PDO / OCI8), Oracle PL/SQL, MySQL, PostgreSQL, Java</p>
       <p>• <span class="text-white">Frontend &amp; Estilos:</span> JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap</p>
       <p>• <span class="text-white">Herramientas:</span> Git, GitHub, Docker, APIs REST, Gemini AI, Scrum</p>
     </div>
@@ -335,6 +242,7 @@ const staticCommands = {
 };
 
 function appendTerminalLine(html) {
+  if (!terminalScreen) return;
   const div = document.createElement('div');
   div.innerHTML = html;
   terminalScreen.appendChild(div);
@@ -357,12 +265,12 @@ function runCommand(rawCmd) {
 
   if (cleanCmd.startsWith('ver ')) {
     const slug = cleanCmd.replace('ver ', '').trim();
-    const found = projectsData.find(p => p.id === slug);
+    const found = typeof projectsData !== 'undefined' ? projectsData.find(p => p.id === slug) : null;
     if (found) {
-      appendTerminalLine(`<p class="text-emerald-400">Abriendo ficha técnica de <span class="font-bold">${found.title}</span>...</p>`);
+      appendTerminalLine(`<p class="text-emerald-400">Abriendo resumen técnico de <span class="font-bold">${found.title}</span>...</p>`);
       openProjectDrawer(found.id);
     } else {
-      appendTerminalLine(`<p class="text-rose-400">Proyecto '${slug}' no encontrado. Opciones: vita-sanctorum, reciclaje-cartago, contratista, invictus-dashboard, english-quest.</p>`);
+      appendTerminalLine(`<p class="text-rose-400">Proyecto '${slug}' no encontrado. Opciones: dunder-mifflin, vita-sanctorum, reciclaje-cartago, contratista, english-quest, invictus-dashboard.</p>`);
     }
     return;
   }
@@ -373,6 +281,12 @@ function runCommand(rawCmd) {
     appendTerminalLine(`<p class="text-rose-400">Comando no reconocido: '${cleanCmd}'. Escribe <span class="text-cyber-neon">ayuda</span>.</p>`);
   }
 }
+
+document.querySelectorAll('.cmd-pill, #btn-clear-terminal').forEach(btn => {
+  btn.addEventListener('click', () => {
+    runCommand(btn.getAttribute('data-cmd'));
+  });
+});
 
 if (commandInput) {
   commandInput.addEventListener('keydown', (e) => {
@@ -404,18 +318,21 @@ if (commandInput) {
   });
 }
 
-// ==========================================
-// 5. UTILIDADES (COPIAR CORREO, SPOTLIGHT, REVEAL, FORM)
-// ==========================================
-function copyEmail() {
-  navigator.clipboard.writeText('ramirezreynosae@gmail.com').then(() => {
-    const label = document.getElementById('copy-email-text');
-    label.textContent = '¡Correo copiado!';
-    label.classList.add('text-emerald-400');
-    setTimeout(() => {
-      label.textContent = 'Copiar correo';
-      label.classList.remove('text-emerald-400');
-    }, 2000);
+// =========================================================================
+// 4. UTILIDADES (COPIAR CORREO, SPOTLIGHT, REVEAL, FORMULARIO)
+// =========================================================================
+const copyEmailBtn = document.getElementById('copy-email-btn');
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText('ramirezreynosae@gmail.com').then(() => {
+      const label = document.getElementById('copy-email-text');
+      label.textContent = '¡Correo copiado!';
+      label.classList.add('text-emerald-400');
+      setTimeout(() => {
+        label.textContent = 'Copiar correo';
+        label.classList.remove('text-emerald-400');
+      }, 2000);
+    });
   });
 }
 
@@ -464,6 +381,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProjects('all');
   initSpotlight();
   
-  appendTerminalLine(`<p class="text-slate-400">Sistema listo. <span class="text-cyber-neon">5 proyectos</span> indexados con enfoque en PHP, SQL, JS y CSS.</p>`);
-  appendTerminalLine(`<p class="text-slate-500">Escribe <span class="text-cyber-neon">ayuda</span> o haz clic en un comando superior.</p>`);
+  appendTerminalLine(`<p class="text-slate-400">Sistema listo. <span class="text-cyber-neon">6 proyectos</span> indexados (incluyendo <span class="text-white">Dunder Mifflin IT</span> y <span class="text-white">Vita Sanctorum</span>).</p>`);
+  appendTerminalLine(`<p class="text-slate-500">Haz clic en cualquier proyecto para abrir su galería o escribe <span class="text-cyber-neon">ayuda</span>.</p>`);
 });

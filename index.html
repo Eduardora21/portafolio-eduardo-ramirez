@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon.png?v=3">
   <link rel="shortcut icon" href="assets/img/favicon.png?v=3">
 
-  <!-- Google Fonts: Plus Jakarta Sans (Lectura) + JetBrains Mono (Código/Terminal) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -61,10 +61,11 @@
         <a href="#inicio" class="hover:text-cyber-neon transition-colors">Workspace</a>
         <a href="#proyectos" class="hover:text-cyber-neon transition-colors">Proyectos</a>
         <a href="#trayectoria" class="hover:text-cyber-neon transition-colors">Trayectoria &amp; Stack</a>
+        <a href="#tarjeta" class="hover:text-cyber-neon transition-colors">Tarjeta Digital</a>
         <a href="#contacto" class="hover:text-cyber-neon transition-colors">Contacto</a>
       </div>
 
-      <a href="assets/docs/CV_Eduardo_Ramirez.pdf" download="CV_Eduardo_Ramirez.pdf" class="font-mono text-xs bg-white/5 hover:bg-cyber-neon hover:text-black text-cyber-neon border border-cyber-neon/40 px-3.5 py-2 rounded-lg transition-all font-bold">
+      <a href="assets/docs/Eduardo_Ramirez_CV.pdf" download="Eduardo_Ramirez_CV.pdf" class="font-mono text-xs bg-white/5 hover:bg-cyber-neon hover:text-black text-cyber-neon border border-cyber-neon/40 px-3.5 py-2 rounded-lg transition-all font-bold">
         CV.pdf ↓
       </a>
     </div>
@@ -75,7 +76,7 @@
     <!-- 1. HERO ASIMÉTRICO + CONSOLA INTERACTIVA -->
     <section id="inicio" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
       
-      <!-- Columna Izquierda: Propuesta de valor enfocada en PHP, SQL, JS y CSS -->
+      <!-- Columna Izquierda -->
       <div class="lg:col-span-5 space-y-6 reveal">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
           <span class="text-cyber-neon">●</span> Ingeniería en Sistemas • Costa Rica
@@ -86,18 +87,18 @@
         </h1>
 
         <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-          Desarrollador Web Junior enfocado en crear sistemas dinámicos con <strong class="text-slate-200 font-semibold">PHP, bases de datos relacionales (MySQL / PostgreSQL)</strong> e interfaces responsivas con <strong class="text-slate-200 font-semibold">JavaScript y CSS moderno</strong>.
+          Desarrollador Web Junior enfocado en crear sistemas dinámicos con <strong class="text-slate-200 font-semibold">PHP, bases de datos relacionales (MySQL / Oracle PL/SQL / PostgreSQL)</strong> e interfaces responsivas con <strong class="text-slate-200 font-semibold">JavaScript y CSS moderno</strong>.
         </p>
 
         <!-- Mini métricas -->
         <div class="grid grid-cols-3 gap-3 pt-1">
           <div class="bg-cyber-card border border-white/10 rounded-xl p-3">
-            <p class="font-mono text-xl font-bold text-cyber-neon">5</p>
+            <p class="font-mono text-xl font-bold text-cyber-neon">6</p>
             <p class="text-[11px] text-slate-400">Proyectos Web</p>
           </div>
           <div class="bg-cyber-card border border-white/10 rounded-xl p-3">
             <p class="font-mono text-xl font-bold text-purple-400">SQL</p>
-            <p class="text-[11px] text-slate-400">PDO &amp; Modelado</p>
+            <p class="text-[11px] text-slate-400">PDO &amp; PL/SQL</p>
           </div>
           <div class="bg-cyber-card border border-white/10 rounded-xl p-3">
             <p class="font-mono text-xl font-bold text-emerald-400">B1</p>
@@ -110,7 +111,7 @@
           <a href="#proyectos" class="bg-cyber-neon hover:bg-sky-300 text-black font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-[0_0_20px_rgba(0,240,255,0.25)]">
             Explorar Proyectos
           </a>
-          <button onclick="copyEmail()" id="copy-email-btn" class="bg-cyber-card hover:bg-cyber-elevated text-slate-200 border border-white/15 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono transition-all flex items-center gap-2">
+          <button id="copy-email-btn" class="bg-cyber-card hover:bg-cyber-elevated text-slate-200 border border-white/15 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono transition-all flex items-center gap-2">
             <span>📋</span> <span id="copy-email-text">Copiar correo</span>
           </button>
         </div>
@@ -120,7 +121,6 @@
       <div class="lg:col-span-7 reveal">
         <div class="bg-cyber-card border border-cyber-neon/30 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(0,240,255,0.08)]">
           
-          <!-- Header Terminal -->
           <div class="bg-black/90 px-4 py-3 border-b border-white/10 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
@@ -132,26 +132,21 @@
           </div>
 
           <div class="p-4 sm:p-5 space-y-3.5 font-mono">
-            <!-- Botones rápidos -->
             <div class="flex flex-wrap gap-1.5 text-[11px] items-center">
               <span class="text-slate-500 mr-1">$</span>
-              <button onclick="runCommand('sobre-mi')" class="cmd-pill">sobre-mi</button>
-              <button onclick="runCommand('proyectos')" class="cmd-pill">proyectos</button>
-              <button onclick="runCommand('arquitectura')" class="cmd-pill">arquitectura</button>
-              <button onclick="runCommand('habilidades')" class="cmd-pill">habilidades</button>
-              <button onclick="runCommand('certificaciones')" class="cmd-pill">certificaciones</button>
-              <button onclick="runCommand('limpiar')" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 px-2.5 py-1 rounded-md transition-all ml-auto">limpiar</button>
+              <button data-cmd="sobre-mi" class="cmd-pill">sobre-mi</button>
+              <button data-cmd="proyectos" class="cmd-pill">proyectos</button>
+              <button data-cmd="arquitectura" class="cmd-pill">arquitectura</button>
+              <button data-cmd="habilidades" class="cmd-pill">habilidades</button>
+              <button data-cmd="certificaciones" class="cmd-pill">certificaciones</button>
+              <button id="btn-clear-terminal" data-cmd="limpiar" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 px-2.5 py-1 rounded-md transition-all ml-auto">limpiar</button>
             </div>
 
-            <!-- Pantalla -->
-            <div id="terminal-screen" class="bg-black/85 border border-white/10 rounded-xl p-4 text-xs h-64 overflow-y-auto space-y-2.5 leading-relaxed">
-              <!-- Se inicializa desde app.js -->
-            </div>
+            <div id="terminal-screen" class="bg-black/85 border border-white/10 rounded-xl p-4 text-xs h-64 overflow-y-auto space-y-2.5 leading-relaxed"></div>
 
-            <!-- Input con autocompletado -->
             <div class="flex items-center bg-black/70 border border-white/15 focus-within:border-cyber-neon rounded-xl px-3.5 py-2.5 transition-all">
               <span class="text-cyber-neon font-bold mr-2 text-xs">&gt;</span>
-              <input type="text" id="command-input" autocomplete="off" class="bg-transparent text-slate-100 w-full focus:outline-none text-xs" placeholder="Escribe 'ayuda', 'proyectos' o 'ver vita-sanctorum'...">
+              <input type="text" id="command-input" autocomplete="off" class="bg-transparent text-slate-100 w-full focus:outline-none text-xs" placeholder="Escribe 'ayuda', 'proyectos' o 'ver dunder-mifflin'...">
             </div>
           </div>
         </div>
@@ -159,7 +154,7 @@
 
     </section>
 
-    <!-- 2. PROYECTOS CON FILTROS ORIGINALES Y DRAWER DE ARQUITECTURA -->
+    <!-- 2. PROYECTOS CON FILTROS ORIGINALES -->
     <section id="proyectos" class="space-y-8 reveal">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-5">
         <div>
@@ -167,9 +162,8 @@
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Proyectos Destacados</h2>
         </div>
 
-        <!-- Filtros originales conservados -->
         <div id="project-filters" class="flex flex-wrap gap-2 font-mono text-xs">
-          <button data-filter="all" class="filter-btn active">Todos (5)</button>
+          <button data-filter="all" class="filter-btn active">Todos (6)</button>
           <button data-filter="php" class="filter-btn">PHP &amp; MySQL</button>
           <button data-filter="node" class="filter-btn">Node.js &amp; API</button>
           <button data-filter="ai" class="filter-btn">IA &amp; Gamificación</button>
@@ -189,7 +183,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
         
-        <!-- Bento 1: Stack Tecnológico (7 cols - Protagonismo a PHP, Bases de Datos, CSS y JS) -->
+        <!-- Bento 1: Stack Tecnológico -->
         <div class="md:col-span-7 spotlight-card bg-cyber-card border border-white/10 rounded-2xl p-6 space-y-5">
           <div class="flex items-center justify-between">
             <h3 class="text-lg font-bold text-white flex items-center gap-2">
@@ -202,10 +196,10 @@
             <div>
               <p class="font-mono text-slate-400 mb-2">Backend &amp; Bases de Datos Relacionales</p>
               <div class="flex flex-wrap gap-2 font-mono">
-                <span class="tech-tag border-cyber-neon/30 text-cyber-neon">PHP 8 (PDO)</span>
+                <span class="tech-tag border-cyber-neon/30 text-cyber-neon">PHP 8 (PDO / OCI8)</span>
+                <span class="tech-tag border-cyber-neon/30 text-cyber-neon">Oracle PL/SQL</span>
                 <span class="tech-tag border-cyber-neon/30 text-cyber-neon">MySQL</span>
                 <span class="tech-tag border-cyber-neon/30 text-cyber-neon">PostgreSQL</span>
-                <span class="tech-tag">SQL / Transacciones</span>
                 <span class="tech-tag">Java</span>
                 <span class="tech-tag">Node.js</span>
               </div>
@@ -225,6 +219,7 @@
             <div>
               <p class="font-mono text-slate-400 mb-2">Arquitectura, DevOps &amp; Herramientas</p>
               <div class="flex flex-wrap gap-2 font-mono">
+                <span class="tech-tag">MVC / RBAC / CSRF</span>
                 <span class="tech-tag">APIs REST</span>
                 <span class="tech-tag">Gemini AI API</span>
                 <span class="tech-tag">Git &amp; GitHub</span>
@@ -235,7 +230,7 @@
           </div>
         </div>
 
-        <!-- Bento 2: Certificaciones (5 cols) -->
+        <!-- Bento 2: Certificaciones -->
         <div class="md:col-span-5 spotlight-card bg-cyber-card border border-white/10 rounded-2xl p-6 space-y-4">
           <h3 class="text-lg font-bold text-white flex items-center gap-2">
             <span class="text-purple-400">🏅</span> Certificaciones
@@ -256,7 +251,7 @@
           </ul>
         </div>
 
-        <!-- Bento 3: Experiencia (6 cols) -->
+        <!-- Bento 3: Experiencia -->
         <div class="md:col-span-6 spotlight-card bg-cyber-card border border-white/10 rounded-2xl p-6 space-y-4">
           <div class="flex justify-between items-start gap-2">
             <div>
@@ -273,7 +268,7 @@
           </ul>
         </div>
 
-        <!-- Bento 4: Educación (6 cols) -->
+        <!-- Bento 4: Educación -->
         <div class="md:col-span-6 spotlight-card bg-cyber-card border border-white/10 rounded-2xl p-6 space-y-4">
           <div>
             <span class="font-mono text-[11px] text-cyber-neon">Formación Académica</span>
@@ -294,7 +289,81 @@
       </div>
     </section>
 
-    <!-- 4. CONTACTO -->
+    <!-- 4. APARTADO TARJETA PERSONAL DIGITAL (QR A GITHUB) -->
+    <section id="tarjeta" class="space-y-8 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs text-cyber-neon uppercase tracking-wider">Identidad &amp; Networking</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Tarjeta de Presentación Digital</h2>
+        </div>
+        <a href="https://github.com/Eduardora21" target="_blank" class="font-mono text-xs text-purple-400 hover:text-cyber-neon transition-colors">
+          github.com/Eduardora21 ↗
+        </a>
+      </div>
+
+      <div class="max-w-3xl mx-auto bg-cyber-card border border-cyber-neon/40 rounded-2xl overflow-hidden shadow-[0_0_45px_rgba(0,240,255,0.12)] font-mono">
+        <!-- Barra superior estilo terminal -->
+        <div class="bg-black/90 px-5 py-3 border-b border-white/10 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+          </div>
+          <span class="text-xs text-slate-400">eduardo@workspace:~/github-card</span>
+          <span class="text-xs text-cyber-neon font-bold">&lt;ER /&gt;</span>
+        </div>
+
+        <!-- Cuerpo de la Tarjeta -->
+        <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          
+          <!-- Datos -->
+          <div class="md:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Disponible para proyectos y pasantías</span>
+            </div>
+
+            <div>
+              <h3 class="font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                EDUARDO <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-neon to-purple-400">RAMÍREZ</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+                Desarrollador Web Junior | Ing. en Sistemas
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 text-[11px]">
+              <span class="px-2.5 py-1 rounded-md bg-cyber-neon/10 border border-cyber-neon/30 text-cyber-neon">PHP 8 (PDO/OCI8)</span>
+              <span class="px-2.5 py-1 rounded-md bg-cyber-neon/10 border border-cyber-neon/30 text-cyber-neon">MySQL / Oracle</span>
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/15 border border-purple-400/30 text-purple-300">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/15 border border-purple-400/30 text-purple-300">CSS3</span>
+            </div>
+
+            <div class="bg-black/80 border border-white/10 rounded-xl p-4 space-y-2 text-xs text-slate-200">
+              <p><span class="text-cyber-neon font-bold">&gt; tel:</span> (506) 7053-2547</p>
+              <p><span class="text-cyber-neon font-bold">&gt; mail:</span> ramirezreynosae@gmail.com</p>
+              <p><span class="text-cyber-neon font-bold">&gt; git:</span> <a href="https://github.com/Eduardora21" target="_blank" class="underline hover:text-cyber-neon">github.com/Eduardora21</a></p>
+            </div>
+          </div>
+
+          <!-- QR apuntando a GitHub -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-black/70 border border-cyber-neon/30 rounded-2xl p-5 space-y-3">
+            <a href="https://github.com/Eduardora21" target="_blank" class="bg-white p-3 rounded-xl shadow-[0_0_25px_rgba(0,240,255,0.2)] hover:scale-105 transition-transform">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://github.com/Eduardora21&color=09090e&bgcolor=ffffff" alt="Código QR GitHub Eduardo Ramírez" class="w-40 h-40 object-contain">
+            </a>
+            <p class="text-xs text-center text-cyber-neon font-bold tracking-wide">
+              $ scan --github
+            </p>
+            <p class="text-[11px] text-center text-slate-400">
+              Escanea para explorar mis repositorios
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACTO -->
     <section id="contacto" class="space-y-8 py-8 border-t border-white/10 reveal">
       <div class="text-center space-y-2">
         <h2 class="text-2xl sm:text-3xl font-bold text-white">¿Hablamos sobre una oportunidad o proyecto?</h2>
@@ -343,19 +412,18 @@
 
   </main>
 
-  <!-- PANEL LATERAL DESLIZANTE (DRAWER DE ARQUITECTURA DE PROYECTO) -->
-  <div id="project-drawer-backdrop" onclick="closeProjectDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <!-- PANEL LATERAL DESLIZANTE (DRAWER DE RESUMEN TÉCNICO) -->
+  <div id="project-drawer-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
   <aside id="project-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-cyber-card border-l border-cyber-neon/30 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between overflow-y-auto">
-    <div id="drawer-content" class="p-6 sm:p-8 space-y-6">
-      <!-- Se llena dinámicamente desde app.js -->
-    </div>
+    <div id="drawer-content" class="p-6 sm:p-8 space-y-6"></div>
   </aside>
 
   <footer class="text-center py-6 text-xs font-mono text-slate-500 border-t border-white/10 mt-auto">
     © 2026 Eduardo Ramírez • Ingeniería en Sistemas de la Computación
   </footer>
 
-  <!-- Lógica externa -->
+  <!-- Scripts externos desacoplados -->
+  <script src="assets/js/projects-data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
