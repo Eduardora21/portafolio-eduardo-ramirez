@@ -116,7 +116,6 @@ function renderFeaturedCarousel(featuredList) {
     </article>
   `;
 
-  // Eventos de navegación del carrusel
   const prevBtn = document.getElementById('carousel-prev');
   const nextBtn = document.getElementById('carousel-next');
 
@@ -351,7 +350,7 @@ const staticCommands = {
   `,
   'pasantia': `
     <div class="text-slate-300 space-y-1.5">
-      <p class="text-emerald-400 font-bold">[PASANTÍA TI — GRUPO MECSAC (SEPT – DIC 2026)]</p>
+      <p class="text-emerald-400 font-bold">[PASANTÍA TI — GRUPO MECSA (SEPT – DIC 2026)]</p>
       <p>• <span class="text-white font-bold">Módulo de Rentabilidad:</span> Desarrollo en PHP y PostgreSQL para control de costos ofertados vs. reales (entregado vía Pull Request).</p>
       <p>• <span class="text-white font-bold">Portales Corporativos:</span> Pararrayos CR (producción en Hostinger + Bitrix), Mecsa El Salvador (Figma + PHP/Docker) y Mecsa Asfaltos (Figma).</p>
       <p>• <span class="text-white font-bold">Analítica &amp; Documentación:</span> 10 tableros en Power BI / Looker Studio sobre SQL y documentación funcional de 4 sistemas internos.</p>
