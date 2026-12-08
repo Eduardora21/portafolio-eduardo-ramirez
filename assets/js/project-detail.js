@@ -6,26 +6,43 @@ const breadcrumb = document.getElementById('nav-breadcrumb');
 let currentProject = null;
 let currentImageIndex = 0;
 
+function getAllProjects() {
+  const main = typeof projectsData !== 'undefined' ? projectsData : [];
+  const internship = typeof internshipProjectsData !== 'undefined' ? internshipProjectsData : [];
+  // Evitar duplicados si el Módulo de Rentabilidad está referenciado en ambos
+  const map = new Map();
+  [...internship, ...main].forEach(item => {
+    if (!map.has(item.id)) map.set(item.id, item);
+  });
+  return Array.from(map.values());
+}
+
 function getProjectIdFromUrl() {
   const params = new URLSearchParams(window.location.search);
-  return params.get('id') || 'dunder-mifflin';
+  return params.get('id') || 'mecsa-rentabilidad';
 }
 
 function renderProjectDetail() {
-  if (!container || typeof projectsData === 'undefined') return;
+  const allProjects = getAllProjects();
+  if (!container || allProjects.length === 0) return;
 
   const projectId = getProjectIdFromUrl();
-  const index = projectsData.findIndex(p => p.id === projectId);
-  currentProject = index !== -1 ? projectsData[index] : projectsData[0];
+  const index = allProjects.findIndex(p => p.id === projectId);
+  currentProject = index !== -1 ? allProjects[index] : allProjects[0];
   const currentIdx = index !== -1 ? index : 0;
 
   document.title = `${currentProject.title} | Eduardo Ramírez`;
   if (breadcrumb) breadcrumb.textContent = `/proyectos/${currentProject.id}`;
 
-  const prevProject = projectsData[(currentIdx - 1 + projectsData.length) % projectsData.length];
-  const nextProject = projectsData[(currentIdx + 1) % projectsData.length];
+  const prevProject = allProjects[(currentIdx - 1 + allProjects.length) % allProjects.length];
+  const nextProject = allProjects[(currentIdx + 1) % allProjects.length];
 
   const actionButtons = `
+    ${currentProject.badge ? `
+      <span class="bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono text-xs px-4 py-2.5 rounded-xl font-bold inline-flex items-center">
+        ${currentProject.badge}
+      </span>
+    ` : ''}
     ${currentProject.liveUrl ? `
       <a href="${currentProject.liveUrl}" target="_blank" class="bg-cyber-neon hover:bg-sky-300 text-black font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-mono transition-all shadow-[0_0_20px_rgba(0,240,255,0.25)] inline-flex items-center gap-2">
         Visitar Sitio en Vivo <span>↗</span>
@@ -45,9 +62,9 @@ function renderProjectDetail() {
     <!-- CABECERA DEL PROYECTO -->
     <header class="space-y-5 border-b border-white/10 pb-8">
       <div class="flex flex-wrap items-center gap-2.5">
-        ${currentProject.featured ? '<span class="bg-cyber-neon/15 border border-cyber-neon/40 text-cyber-neon font-mono text-xs px-3 py-1 rounded-full font-bold">★ Proyecto Estelar</span>' : ''}
+        ${currentProject.featured ? '<span class="bg-cyber-neon/15 border border-cyber-neon/40 text-cyber-neon font-mono text-xs px-3 py-1 rounded-full font-bold">★ Proyecto Destacado</span>' : ''}
         <span class="font-mono text-xs text-slate-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
-          ${currentProject.gallery.length} capturas disponibles
+          ${currentProject.gallery.length} evidencias visuales
         </span>
       </div>
 
@@ -75,7 +92,7 @@ function renderProjectDetail() {
     <section class="space-y-5">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-white flex items-center gap-2">
-          <span class="text-cyber-neon font-mono">01.</span> Galería &amp; Vistas del Sistema
+          <span class="text-cyber-neon font-mono">01.</span> Galería &amp; Evidencias
         </h2>
         <span class="font-mono text-xs text-slate-400">Haz clic en cualquier imagen para ampliar</span>
       </div>
@@ -85,22 +102,22 @@ function renderProjectDetail() {
         <div class="relative bg-black/80 max-h-[480px] overflow-hidden flex items-center justify-center">
           <img src="${mainImage.src}" alt="${mainImage.caption}" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500">
           <div class="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md border border-white/15 text-xs font-mono text-cyber-neon px-3 py-1.5 rounded-lg">
-            🔍 Ampliar portada
+            🔍 Ampliar vista principal
           </div>
         </div>
         <div class="px-5 py-3.5 bg-white/[0.02] border-t border-white/10 flex items-center justify-between text-xs">
           <span class="text-slate-200 font-medium">${mainImage.caption}</span>
-          <span class="font-mono text-slate-500">Vista Principal</span>
+          <span class="font-mono text-slate-500">Evidencia 01</span>
         </div>
       </div>
 
       <!-- Grid de Capturas Adicionales -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-${Math.min(extraImages.length, 4)} gap-4">
         ${extraImages.map((img, idx) => {
           const realIndex = idx + 1;
           return `
             <div data-lightbox-index="${realIndex}" class="lightbox-trigger group cursor-pointer bg-cyber-card border border-white/10 hover:border-cyber-neon/50 rounded-xl overflow-hidden flex flex-col justify-between transition-all">
-              <div class="h-40 bg-black/70 overflow-hidden relative">
+              <div class="h-44 bg-black/70 overflow-hidden relative">
                 <img src="${img.src}" alt="${img.caption}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
               </div>
               <div class="p-3 bg-white/[0.02] border-t border-white/10">
@@ -115,7 +132,7 @@ function renderProjectDetail() {
     <!-- INFORMACIÓN TÉCNICA ESTRUCTURADA -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
       
-      <!-- Contexto y Arquitectura en Capas (7 cols) -->
+      <!-- Contexto y Arquitectura (7 cols) -->
       <div class="lg:col-span-7 space-y-6">
         <div class="bg-cyber-card border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
           <h2 class="text-lg font-bold text-white flex items-center gap-2">
@@ -128,7 +145,7 @@ function renderProjectDetail() {
 
         <div class="bg-cyber-card border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4">
           <h2 class="text-lg font-bold text-white flex items-center gap-2">
-            <span class="text-purple-400 font-mono">03.</span> Arquitectura &amp; Reglas de Seguridad
+            <span class="text-purple-400 font-mono">03.</span> Arquitectura &amp; Implementación
           </h2>
           <div class="space-y-3">
             ${currentProject.fullDetails.architectureLayers.map((layer, i) => `
@@ -145,7 +162,7 @@ function renderProjectDetail() {
       <div class="lg:col-span-5">
         <div class="bg-cyber-card border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4 sticky top-24">
           <h2 class="text-lg font-bold text-white flex items-center gap-2">
-            <span class="text-emerald-400 font-mono">04.</span> Módulos Funcionales
+            <span class="text-emerald-400 font-mono">04.</span> Entregables &amp; Módulos
           </h2>
           <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
             ${currentProject.fullDetails.modules.map(mod => `
@@ -163,18 +180,17 @@ function renderProjectDetail() {
     <!-- NAVEGACIÓN ENTRE PROYECTOS -->
     <nav class="pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
       <a href="proyecto.html?id=${prevProject.id}" class="bg-cyber-card hover:bg-cyber-elevated border border-white/10 hover:border-cyber-neon/40 p-4 rounded-xl transition-all flex flex-col gap-1">
-        <span class="text-slate-500">← Proyecto anterior</span>
+        <span class="text-slate-500">← Anterior</span>
         <span class="text-white font-bold text-sm">${prevProject.title}</span>
       </a>
 
       <a href="proyecto.html?id=${nextProject.id}" class="bg-cyber-card hover:bg-cyber-elevated border border-white/10 hover:border-cyber-neon/40 p-4 rounded-xl transition-all flex flex-col sm:items-end gap-1">
-        <span class="text-slate-500">Siguiente proyecto →</span>
+        <span class="text-slate-500">Siguiente →</span>
         <span class="text-white font-bold text-sm">${nextProject.title}</span>
       </a>
     </nav>
   `;
 
-  // Vincular eventos clic a las tarjetas de galería sin onclick inline
   document.querySelectorAll('.lightbox-trigger').forEach(el => {
     el.addEventListener('click', () => {
       const imgIdx = parseInt(el.getAttribute('data-lightbox-index'), 10);

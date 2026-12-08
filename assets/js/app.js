@@ -1,36 +1,66 @@
 // =========================================================================
-// 1. RENDERIZADO DE TARJETAS Y FILTROS (Consume projectsData de projects-data.js)
+// 1. RENDERIZADO DE TARJETAS Y FILTROS (Módulo Rentabilidad + 6 Proyectos)
 // =========================================================================
 const projectsGrid = document.getElementById('projects-grid');
 const filterButtons = document.querySelectorAll('.filter-btn');
 
-function renderProjects(filter = 'all') {
-  if (!projectsGrid || typeof projectsData === 'undefined') return;
+function getMainPortfolioProjects() {
+  const rentabilidad = typeof internshipProjectsData !== 'undefined'
+    ? internshipProjectsData.find(p => p.id === 'mecsa-rentabilidad')
+    : null;
+  const baseProjects = typeof projectsData !== 'undefined' ? projectsData : [];
+  return rentabilidad ? [rentabilidad, ...baseProjects] : baseProjects;
+}
 
+function getAllSearchableProjects() {
+  const main = typeof projectsData !== 'undefined' ? projectsData : [];
+  const internship = typeof internshipProjectsData !== 'undefined' ? internshipProjectsData : [];
+  const map = new Map();
+  [...internship, ...main].forEach(item => {
+    if (!map.has(item.id)) map.set(item.id, item);
+  });
+  return Array.from(map.values());
+}
+
+function renderProjects(filter = 'all') {
+  if (!projectsGrid) return;
+
+  const portfolioList = getMainPortfolioProjects();
   const filtered = filter === 'all'
-    ? projectsData
-    : projectsData.filter(p => p.categories.includes(filter));
+    ? portfolioList
+    : portfolioList.filter(p => p.categories.includes(filter));
 
   projectsGrid.innerHTML = filtered.map(project => {
     const isFeaturedClass = (project.featured && filter === 'all') ? 'md:col-span-2' : '';
     const imageHeightClass = (project.featured && filter === 'all') ? 'h-56 sm:h-64' : 'h-48';
 
-    const actionLink = project.liveUrl
-      ? `<a href="${project.liveUrl}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-cyber-neon hover:underline font-bold">
+    let actionLink = '';
+    if (project.liveUrl) {
+      actionLink = `<a href="${project.liveUrl}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-cyber-neon hover:underline font-bold">
            Sitio en vivo <span>↗</span>
-         </a>`
-      : `<a href="${project.repoUrl}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-purple-400 hover:underline font-bold">
+         </a>`;
+    } else if (project.repoUrl) {
+      actionLink = `<a href="${project.repoUrl}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-purple-400 hover:underline font-bold">
            GitHub <span>↗</span>
          </a>`;
+    } else if (project.badge) {
+      actionLink = `<span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 font-semibold">
+           ● ${project.badge}
+         </span>`;
+    }
+
+    const ribbonLabel = project.id === 'mecsa-rentabilidad'
+      ? '★ Experiencia Corporativa · Grupo Mecsa'
+      : '★ Proyecto Estelar';
 
     return `
       <article class="spotlight-card bg-cyber-card border border-white/10 hover:border-cyber-neon/50 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between group ${isFeaturedClass}">
         <div>
           <a href="proyecto.html?id=${project.id}" class="block ${imageHeightClass} bg-black/70 overflow-hidden border-b border-white/10 relative">
             <img src="${project.cover}" alt="${project.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
-            ${project.featured ? '<span class="absolute top-3 left-3 bg-black/85 backdrop-blur-md border border-cyber-neon/50 text-cyber-neon font-mono text-[10px] px-2.5 py-1 rounded-full">★ Proyecto Estelar</span>' : ''}
+            ${project.featured ? `<span class="absolute top-3 left-3 bg-black/85 backdrop-blur-md border border-cyber-neon/50 text-cyber-neon font-mono text-[10px] px-2.5 py-1 rounded-full">${ribbonLabel}</span>` : ''}
             <span class="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md border border-white/15 text-slate-200 font-mono text-[10px] px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
-              Ver ${project.gallery.length} fotos y detalles →
+              Ver ${project.gallery.length} evidencias →
             </span>
           </a>
           
@@ -67,7 +97,6 @@ function renderProjects(filter = 'all') {
     `;
   }).join('');
 
-  // Vincular botones del Drawer dinámicamente
   document.querySelectorAll('.open-drawer-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       openProjectDrawer(btn.getAttribute('data-drawer-id'));
@@ -93,13 +122,16 @@ const drawerBackdrop = document.getElementById('project-drawer-backdrop');
 const drawerContent = document.getElementById('drawer-content');
 
 function openProjectDrawer(projectId) {
-  if (typeof projectsData === 'undefined') return;
-  const project = projectsData.find(p => p.id === projectId);
+  const allProjects = getAllSearchableProjects();
+  const project = allProjects.find(p => p.id === projectId);
   if (!project) return;
 
-  const secondaryLink = project.liveUrl
-    ? `<a href="${project.liveUrl}" target="_blank" class="text-center bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-bold py-2.5 px-4 rounded-xl text-xs font-mono transition-colors">Demo en Vivo ↗</a>`
-    : `<a href="${project.repoUrl}" target="_blank" class="text-center bg-white/5 hover:bg-white/10 text-purple-300 border border-purple-500/30 font-bold py-2.5 px-4 rounded-xl text-xs font-mono transition-colors">GitHub ↗</a>`;
+  let secondaryLink = '';
+  if (project.liveUrl) {
+    secondaryLink = `<a href="${project.liveUrl}" target="_blank" class="text-center bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-bold py-2.5 px-4 rounded-xl text-xs font-mono transition-colors">Demo en Vivo ↗</a>`;
+  } else if (project.repoUrl) {
+    secondaryLink = `<a href="${project.repoUrl}" target="_blank" class="text-center bg-white/5 hover:bg-white/10 text-purple-300 border border-purple-500/30 font-bold py-2.5 px-4 rounded-xl text-xs font-mono transition-colors">GitHub ↗</a>`;
+  }
 
   drawerContent.innerHTML = `
     <div class="flex items-center justify-between border-b border-white/10 pb-4">
@@ -176,67 +208,77 @@ let commandHistory = [];
 let historyIndex = -1;
 
 const availableCommands = [
-  'ayuda', 'sobre-mi', 'proyectos', 'arquitectura',
+  'ayuda', 'sobre-mi', 'pasantia', 'proyectos', 'arquitectura',
   'habilidades', 'certificaciones', 'limpiar',
-  'ver dunder-mifflin', 'ver vita-sanctorum', 'ver reciclaje-cartago',
-  'ver contratista', 'ver english-quest', 'ver invictus-dashboard'
+  'ver mecsa-rentabilidad', 'ver pararrayos-cr', 'ver mecsa-el-salvador',
+  'ver mecsa-asfaltos', 'ver dunder-mifflin', 'ver vita-sanctorum',
+  'ver reciclaje-cartago', 'ver contratista', 'ver english-quest',
+  'ver invictus-dashboard'
 ];
 
 const staticCommands = {
   'ayuda': `
     <div class="text-slate-300 space-y-1">
       <p class="text-emerald-400 font-bold">Comandos disponibles:</p>
-      <p>• <span class="text-cyber-neon">sobre-mi</span>            - Resumen profesional y enfoque técnico</p>
-      <p>• <span class="text-cyber-neon">proyectos</span>           - Lista de los 6 proyectos desarrollados</p>
-      <p>• <span class="text-cyber-neon">ver &lt;proyecto&gt;</span>      - Abre el resumen técnico (ej: <span class="text-purple-400">ver dunder-mifflin</span>)</p>
-      <p>• <span class="text-cyber-neon">arquitectura</span>        - Patrones en PHP, Oracle PL/SQL y MySQL</p>
+      <p>• <span class="text-cyber-neon">sobre-mi</span>            - Perfil profesional y enfoque técnico</p>
+      <p>• <span class="text-cyber-neon">pasantia</span>            - Logros como Pasante TI en Grupo Mecsa (Sept - Dic 2026)</p>
+      <p>• <span class="text-cyber-neon">proyectos</span>           - Lista de sistemas y proyectos desarrollados</p>
+      <p>• <span class="text-cyber-neon">ver &lt;proyecto&gt;</span>      - Abre el resumen técnico (ej: <span class="text-purple-400">ver mecsa-rentabilidad</span>)</p>
       <p>• <span class="text-cyber-neon">habilidades</span>         - Stack tecnológico completo</p>
-      <p>• <span class="text-cyber-neon">certificaciones</span>     - Credenciales Cisco, Scrum e idioma</p>
+      <p>• <span class="text-cyber-neon">certificaciones</span>     - Credenciales Cisco, Scrum y Universidad Mecsa</p>
       <p>• <span class="text-rose-400">limpiar</span>             - Limpia la terminal</p>
     </div>
   `,
   'sobre-mi': `
     <div class="text-slate-300 space-y-1">
       <p class="text-emerald-400 font-bold">[PERFIL PROFESIONAL]</p>
-      <p>Soy Eduardo Ramírez, estudiante de Ingeniería en Sistemas de la Computación (Universidad Fidélitas).</p>
-      <p>Me especializo en arquitectura MVC con PHP 8 (PDO / OCI8), bases de datos relacionales (MySQL / Oracle PL/SQL / PostgreSQL), JavaScript y CSS moderno.</p>
+      <p>Soy Eduardo Ramírez, estudiante de Ingeniería en Sistemas de la Computación (Universidad Fidélitas) con experiencia práctica en Grupo Mecsa.</p>
+      <p>Trabajo con PHP, PostgreSQL, MySQL, Oracle PL/SQL, JavaScript, CSS moderno y herramientas de BI (Power BI y Looker Studio).</p>
+    </div>
+  `,
+  'pasantia': `
+    <div class="text-slate-300 space-y-1.5">
+      <p class="text-emerald-400 font-bold">[PASANTÍA TI — GRUPO MECSAC (SEPT – DIC 2026)]</p>
+      <p>• <span class="text-white font-bold">Módulo de Rentabilidad:</span> Desarrollo en PHP y PostgreSQL para control de costos ofertados vs. reales (entregado vía Pull Request).</p>
+      <p>• <span class="text-white font-bold">Portales Corporativos:</span> Pararrayos CR (producción en Hostinger + Bitrix), Mecsa El Salvador (Figma + PHP/Docker) y Mecsa Asfaltos (Figma).</p>
+      <p>• <span class="text-white font-bold">Analítica &amp; Documentación:</span> 10 tableros en Power BI / Looker Studio sobre SQL y documentación funcional de 4 sistemas internos.</p>
+      <p class="text-slate-400 pt-1">Tip: escribe <span class="text-cyber-neon">ver mecsa-rentabilidad</span> o <span class="text-cyber-neon">ver pararrayos-cr</span> para ver evidencias.</p>
     </div>
   `,
   'proyectos': `
     <div class="text-slate-300 space-y-1.5">
-      <p class="text-emerald-400 font-bold">[6 PROYECTOS EN PORTAFOLIO]</p>
-      <p>1. <span class="text-white font-bold">Dunder Mifflin IT</span> — PHP 8 (OCI8), Oracle PL/SQL, MVC 4 Capas, Gemini AI</p>
-      <p>2. <span class="text-white font-bold">Vita Sanctorum</span> — PHP 8, MySQL (PDO), JS, CSS3, Gemini AI API</p>
-      <p>3. <span class="text-white font-bold">Gestión de Reciclaje - Cartago</span> — PHP (PDO), MySQL, Leaflet.js, CSRF</p>
-      <p>4. <span class="text-white font-bold">Sitio Web Contratista</span> — PHP, MySQL (PDO), Transacciones SQL</p>
-      <p>5. <span class="text-white font-bold">English Quest</span> — PHP (PDO), MySQL, Sistema Gamificado</p>
-      <p>6. <span class="text-white font-bold">Dashboard Deportivo Invictus</span> — API REST, MySQL, JavaScript</p>
-      <p class="text-slate-400 pt-1">Tip: escribe <span class="text-cyber-neon">ver dunder-mifflin</span> para abrir su resumen técnico.</p>
+      <p class="text-emerald-400 font-bold">[7 PROYECTOS DESTACADOS]</p>
+      <p>1. <span class="text-white font-bold">Módulo de Rentabilidad (Grupo Mecsa)</span> — PHP, PostgreSQL, Pull Request</p>
+      <p>2. <span class="text-white font-bold">Dunder Mifflin IT</span> — PHP 8 (OCI8), Oracle PL/SQL, MVC 4 Capas, Gemini AI</p>
+      <p>3. <span class="text-white font-bold">Vita Sanctorum</span> — PHP 8, MySQL (PDO), JS, CSS3, Gemini AI API</p>
+      <p>4. <span class="text-white font-bold">Gestión de Reciclaje - Cartago</span> — PHP (PDO), MySQL, Leaflet.js, CSRF</p>
+      <p>5. <span class="text-white font-bold">Sitio Web Contratista</span> — PHP, MySQL (PDO), Transacciones SQL</p>
+      <p>6. <span class="text-white font-bold">English Quest</span> — PHP (PDO), MySQL, Sistema Gamificado</p>
+      <p>7. <span class="text-white font-bold">Dashboard Deportivo Invictus</span> — API REST, MySQL, JavaScript</p>
     </div>
   `,
   'arquitectura': `
     <div class="text-slate-300 space-y-1">
       <p class="text-emerald-400 font-bold">[ARQUITECTURA &amp; BASES DE DATOS]</p>
-      <p>• Encapsulamiento en paquetes Oracle PL/SQL (SYS_REFCURSOR, variables bind) y PDO en MySQL.</p>
+      <p>• Encapsulamiento en Oracle PL/SQL (SYS_REFCURSOR), PDO en MySQL y modelado en PostgreSQL.</p>
       <p>• Seguridad mediante RBAC, control de sesiones, tokens CSRF y hashing BCRYPT.</p>
-      <p>• Protección de API Keys delegando llamadas a Gemini AI desde endpoints en PHP.</p>
+      <p>• Integración de APIs (Gemini AI y Bitrix CRM) desde endpoints PHP en servidor.</p>
     </div>
   `,
   'habilidades': `
     <div class="text-slate-300 space-y-1">
       <p class="text-emerald-400 font-bold">[STACK TECNOLÓGICO]</p>
-      <p>• <span class="text-white">Backend &amp; Datos:</span> PHP 8 (PDO / OCI8), Oracle PL/SQL, MySQL, PostgreSQL, Java</p>
-      <p>• <span class="text-white">Frontend &amp; Estilos:</span> JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap</p>
-      <p>• <span class="text-white">Herramientas:</span> Git, GitHub, Docker, APIs REST, Gemini AI, Scrum</p>
+      <p>• <span class="text-white">Backend &amp; Datos:</span> PHP 8 (PDO / OCI8), PostgreSQL, MySQL, Oracle PL/SQL, Java</p>
+      <p>• <span class="text-white">Frontend &amp; Diseño:</span> JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap, Figma</p>
+      <p>• <span class="text-white">Analítica &amp; Tools:</span> Power BI, Looker Studio, Git/GitHub, Docker, Bitrix CRM, Scrum</p>
     </div>
   `,
   'certificaciones': `
     <div class="text-slate-300 space-y-1">
-      <p class="text-emerald-400 font-bold">[CERTIFICACIONES &amp; IDIOMAS]</p>
-      <p>• CCNA: Switching, Routing &amp; Wireless Essentials (Cisco)</p>
-      <p>• Introduction to Networks &amp; Introduction to IoT (Cisco)</p>
+      <p class="text-emerald-400 font-bold">[CERTIFICACIONES &amp; FORMACIÓN]</p>
+      <p>• CCNA: Switching, Routing &amp; Wireless + Intro to Networks &amp; IoT (Cisco)</p>
       <p>• Scrum Fundamentals Certified (SCRUMstudy)</p>
-      <p>• Idiomas: Español (Nativo) • Inglés (Intermedio B1)</p>
+      <p>• Especialización Interna Grupo Mecsa: Power BI, Looker Studio, SQL con OVER, ETL PostgreSQL y Ciberseguridad SGSI</p>
     </div>
   `
 };
@@ -265,12 +307,12 @@ function runCommand(rawCmd) {
 
   if (cleanCmd.startsWith('ver ')) {
     const slug = cleanCmd.replace('ver ', '').trim();
-    const found = typeof projectsData !== 'undefined' ? projectsData.find(p => p.id === slug) : null;
+    const found = getAllSearchableProjects().find(p => p.id === slug);
     if (found) {
       appendTerminalLine(`<p class="text-emerald-400">Abriendo resumen técnico de <span class="font-bold">${found.title}</span>...</p>`);
       openProjectDrawer(found.id);
     } else {
-      appendTerminalLine(`<p class="text-rose-400">Proyecto '${slug}' no encontrado. Opciones: dunder-mifflin, vita-sanctorum, reciclaje-cartago, contratista, english-quest, invictus-dashboard.</p>`);
+      appendTerminalLine(`<p class="text-rose-400">Proyecto '${slug}' no encontrado. Escribe <span class="text-cyber-neon">proyectos</span> o <span class="text-cyber-neon">pasantia</span> para ver los IDs.</p>`);
     }
     return;
   }
@@ -381,6 +423,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProjects('all');
   initSpotlight();
   
-  appendTerminalLine(`<p class="text-slate-300">Workspace inicializado • <span class="text-cyber-neon">6 proyectos</span> cargados en memoria.</p>`);
-  appendTerminalLine(`<p class="text-slate-500">Escribe <span class="text-cyber-neon">ayuda</span> para ver los comandos disponibles o selecciona un proyecto.</p>`);
+  appendTerminalLine(`<p class="text-slate-300">Workspace inicializado • <span class="text-cyber-neon">7 proyectos</span> y experiencia en <span class="text-white">Grupo Mecsa</span> cargados.</p>`);
+  appendTerminalLine(`<p class="text-slate-500">Escribe <span class="text-cyber-neon">ayuda</span> o <span class="text-cyber-neon">pasantia</span> para explorar los comandos disponibles.</p>`);
 });

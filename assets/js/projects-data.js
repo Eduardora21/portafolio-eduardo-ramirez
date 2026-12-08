@@ -1,5 +1,177 @@
 // =========================================================================
-// BASE DE DATOS CENTRALIZADA DE PROYECTOS (6 PROYECTOS)
+// 1. PROYECTOS DE EXPERIENCIA PROFESIONAL (PASANTÍA TI - GRUPO MECSA)
+// =========================================================================
+const internshipProjectsData = [
+  {
+    id: 'mecsa-rentabilidad',
+    title: 'Módulo de Rentabilidad — Grupo Mecsa',
+    subtitle: 'Sistema Interno de Control Financiero y Costos por Proyecto (PHP + PostgreSQL)',
+    badge: 'Pull Request · Evidencia de Código',
+    statusType: 'repo',
+    featured: true,
+    categories: ['php', 'db'],
+    cover: 'assets/img/pasantia-mecsa/modulo_rentabilidad.png',
+    gallery: [
+      { src: 'assets/img/pasantia-mecsa/modulo_rentabilidad.png', caption: 'Estructura y documentación técnica del Módulo de Rentabilidad en el repositorio' },
+      { src: 'assets/img/pasantia-mecsa/modulo_rentabilidad1.png', caption: 'Arquitectura de control de rubros, costos ofertados vs. reales y tarifas' },
+      { src: 'assets/img/pasantia-mecsa/modulo_rentabilidad2.png', caption: 'Definición de indicadores financieros, márgenes y alertas por proyecto' },
+      { src: 'assets/img/pasantia-mecsa/modulo_rentabilidad3.png', caption: 'Entrega formal mediante Pull Request para revisión y adaptación del equipo de TI' }
+    ],
+    liveUrl: null,
+    repoUrl: null,
+    summary: 'Desarrollo de una versión de prueba funcional dentro del sistema interno de Proyectos para centralizar el análisis de rentabilidad, comparando costos ofertados contra gastos reales y calculando márgenes en tiempo real con PHP y PostgreSQL.',
+    tags: ['PHP', 'PostgreSQL', 'SQL', 'Control de Costos', 'Git / Pull Request'],
+    drawerSummary: {
+      architecture: [
+        'Diseño de estructura inicial de datos en PostgreSQL para cartera, rubros y tarifas',
+        'Control comparativo entre presupuesto ofertado y ejecución real por proyecto',
+        'Cálculo automático de utilidad, margen ponderado y alertas de sobrecosto',
+        'Código documentado y entregado vía Pull Request bajo estándares del equipo'
+      ],
+      highlight: 'Por confidencialidad empresarial se muestran únicamente evidencias estructurales del repositorio y Pull Request.'
+    },
+    fullDetails: {
+      problemAndSolution: 'Reemplaza el seguimiento manual disperso en hojas de cálculo por un módulo web centralizado dentro del ecosistema interno de Proyectos, permitiendo auditar rubros, tarifas históricas y márgenes reales por proyecto.',
+      architectureLayers: [
+        'Capa de Datos (PostgreSQL): Modelado de tablas para cartera de proyectos, catálogo de materiales/rubros, historial de tarifas y registro de cambios.',
+        'Lógica de Negocio (PHP): Procesamiento de costos ofertados vs. reales, cálculo de variaciones y validación de permisos por rol.',
+        'Control de Versiones: Desarrollo iterativo y entrega mediante Pull Request estructurado para revisión técnica del equipo de TI.'
+      ],
+      modules: [
+        'Cartera general de proyectos con KPIs de margen ponderado y alertas de pérdida.',
+        'Ficha de control por rubro con edición en línea de cantidades y costos reales.',
+        'Catálogo de materiales, historial de tarifas y exportación de reportes.'
+      ]
+    }
+  },
+  {
+    id: 'pararrayos-cr',
+    title: 'Pararrayos Costa Rica — Grupo Mecsa',
+    subtitle: 'Rediseño Web Responsivo & Integración de Formularios con Bitrix CRM',
+    badge: 'En Producción · Hostinger',
+    statusType: 'live',
+    featured: false,
+    categories: ['php'],
+    cover: 'assets/img/pasantia-mecsa/pararrayos-imagen.png',
+    gallery: [
+      { src: 'assets/img/pasantia-mecsa/pararrayos-imagen.png', caption: 'Portal corporativo renovado de Pararrayos Costa Rica publicado en producción' },
+      { src: 'assets/img/pasantia-mecsa/pararrayos-img1.png', caption: 'Sección de servicios especializados en protección contra rayos y normas técnicas' },
+      { src: 'assets/img/pasantia-mecsa/pararrayos-img2.png', caption: 'Formulario comercial conectado directamente con Bitrix para captura de leads' }
+    ],
+    liveUrl: null,
+    repoUrl: null,
+    summary: 'Renovación visual y funcional del portal corporativo de Pararrayos Costa Rica editado directamente sobre Hostinger, alineándolo con la identidad de Grupo Mecsa e integrando un formulario comercial conectado con Bitrix.',
+    tags: ['HTML5 / CSS3', 'PHP', 'Hostinger', 'Bitrix CRM', 'Diseño Responsivo'],
+    drawerSummary: {
+      architecture: [
+        'Edición y despliegue manual controlado directamente en entorno Hostinger',
+        'Alineación de tipografía, paleta corporativa y estructura responsiva',
+        'Integración de formulario de cotización conectado con el flujo de Bitrix CRM'
+      ],
+      highlight: 'Portal actualmente desplegado en producción con captación directa de prospectos comerciales hacia Bitrix.'
+    },
+    fullDetails: {
+      problemAndSolution: 'Moderniza la presencia digital de la línea de protección contra rayos en Costa Rica, mejorando la presentación comercial de servicios y automatizando el envío de solicitudes de cotización hacia el CRM de ventas.',
+      architectureLayers: [
+        'Frontend Corporativo: Reestructuración visual responsiva para escritorio y dispositivos móviles.',
+        'Integración Comercial: Conexión del formulario de contacto con Bitrix para trazabilidad de oportunidades.',
+        'Despliegue en Hostinger: Implementación y validación directa en servidor de producción.'
+      ],
+      modules: [
+        'Página principal con propuesta de valor y tecnología certificada.',
+        'Catálogo visual de servicios de asesoría, venta, instalación y mantenimiento.',
+        'Formulario de contacto y solicitud de cotización integrado con Bitrix.'
+      ]
+    }
+  },
+  {
+    id: 'mecsa-el-salvador',
+    title: 'Mecsa El Salvador — Portal Corporativo',
+    subtitle: 'Prototipado UI/UX en Figma & Desarrollo Local en PHP + Docker',
+    badge: 'PHP + Docker · Pendiente Prod',
+    statusType: 'dev',
+    featured: false,
+    categories: ['php'],
+    cover: 'assets/img/pasantia-mecsa/mecsa_salvador.png',
+    gallery: [
+      { src: 'assets/img/pasantia-mecsa/mecsa_salvador.png', caption: 'Diseño completo de la página principal para la sucursal de El Salvador' },
+      { src: 'assets/img/pasantia-mecsa/mecsa_salvador1.png', caption: 'Vistas internas de servicios técnicos y soluciones de ingeniería' },
+      { src: 'assets/img/pasantia-mecsa/mecsa_salvador2.png', caption: 'Sección de contacto y solicitud de cotización comercial' },
+      { src: 'assets/img/pasantia-mecsa/mecsa_elsalvador-repositorio1.png', caption: 'Estructura del proyecto PHP en el repositorio de control de versiones' },
+      { src: 'assets/img/pasantia-mecsa/mecsa_elsalvador-repositorio2.png', caption: 'Configuración de entorno local containerizado con Docker' },
+      { src: 'assets/img/pasantia-mecsa/mecsa_elsalvador-repositorio3.png', caption: 'Integración del formulario comercial con Bitrix en el código fuente' }
+    ],
+    liveUrl: null,
+    repoUrl: null,
+    summary: 'Diseño completo en Figma y desarrollo local en PHP y Docker para la renovación del portal de Grupo Mecsa en El Salvador, incorporando arquitectura modular y conexión con Bitrix lista para su futuro pase a producción.',
+    tags: ['PHP', 'Docker', 'Figma', 'Bitrix CRM', 'CSS3'],
+    drawerSummary: {
+      architecture: [
+        'Prototipado integral de interfaz y experiencia de usuario en Figma',
+        'Maquetación y desarrollo backend en PHP ejecutado localmente sobre Docker',
+        'Integración de formularios comerciales con Bitrix versionada en repositorio'
+      ],
+      highlight: 'Entregable completo (diseño Figma + código PHP/Docker en repositorio) listo para despliegue a producción.'
+    },
+    fullDetails: {
+      problemAndSolution: 'Estandariza la identidad digital de Grupo Mecsa para su operación regional en El Salvador, llevando el proyecto desde el diseño UI/UX en Figma hasta una implementación funcional en PHP y Docker.',
+      architectureLayers: [
+        'Diseño UI/UX (Figma): Definición de componentes, jerarquía visual y adaptación regional.',
+        'Entorno de Desarrollo (PHP + Docker): Implementación local reproducible con separación de vistas y lógica.',
+        'Integración Bitrix: Configuración de envío de leads desde los formularios del portal.'
+      ],
+      modules: [
+        'Landing corporativa con enfoque en tecnología DDCE y normativas internacionales.',
+        'Secciones de servicios especializados (venta, instalación, mantenimiento y peritaje).',
+        'Formularios de contacto y cotización integrados con Bitrix.'
+      ]
+    }
+  },
+  {
+    id: 'mecsa-asfaltos',
+    title: 'Mecsa Asfaltos — Prototipado UI/UX',
+    subtitle: 'Diseño Integral de Vistas y Experiencia de Usuario en Figma',
+    badge: 'Prototipo Figma · Entregado',
+    statusType: 'design',
+    featured: false,
+    categories: [],
+    cover: 'assets/img/pasantia-mecsa/asfaltos_img.png',
+    gallery: [
+      { src: 'assets/img/pasantia-mecsa/asfaltos_img.png', caption: 'Vista principal del prototipo de Mecsa Asfaltos diseñado en Figma' },
+      { src: 'assets/img/pasantia-mecsa/asfaltos-img1.png', caption: 'Sistema de diseño, grillas y vistas interiores de servicios viales' },
+      { src: 'assets/img/pasantia-mecsa/asfaltos-img2.png', caption: 'Prototipo de catálogo de soluciones asfálticas y sección de blog' },
+      { src: 'assets/img/pasantia-mecsa/asfaltos-img3.png', caption: 'Flujo de atención personalizada y formulario de solicitud de proyectos' }
+    ],
+    liveUrl: null,
+    repoUrl: null,
+    summary: 'Diseño completo de prototipos de alta fidelidad en Figma para la división Mecsa Asfaltos, estructurando la arquitectura de información, catálogo de servicios viales, blog y flujos de contacto comercial.',
+    tags: ['Figma', 'UI/UX Design', 'Prototipado', 'Arquitectura de Información'],
+    drawerSummary: {
+      architecture: [
+        'Levantamiento de estructura de contenidos para la línea de infraestructura vial',
+        'Diseño de vistas completas en Figma alineadas con la identidad de Grupo Mecsa',
+        'Entrega de prototipo navegable y guía visual para etapa de desarrollo'
+      ],
+      highlight: 'Prototipado completo de todas las vistas del sitio entregado como base oficial para su posterior programación.'
+    },
+    fullDetails: {
+      problemAndSolution: 'Define la propuesta visual y experiencia de usuario para la división de asfaltos, organizando servicios técnicos, proyectos y canales de cotización de forma clara y orientada a conversión.',
+      architectureLayers: [
+        'Arquitectura de Información: Organización de navegación, servicios especializados y blog técnico.',
+        'Diseño Visual en Figma: Creación de componentes reutilizables, tarjetas de servicio y formularios.',
+        'Hand-off de Diseño: Entrega estructurada de pantallas para el equipo de desarrollo.'
+      ],
+      modules: [
+        'Home corporativo con propuesta de valor y métricas de experiencia.',
+        'Grilla de servicios de pavimentación, bacheo, recarpeteo y sellado.',
+        'Sección de artículos técnicos y formulario de atención personalizada.'
+      ]
+    }
+  }
+];
+
+// =========================================================================
+// 2. PROYECTOS ACADÉMICOS Y PERSONALES (6 PROYECTOS)
 // =========================================================================
 const projectsData = [
   {
@@ -21,7 +193,6 @@ const projectsData = [
     repoUrl: 'https://github.com/Eduardora21',
     summary: 'Sistema web corporativo para la gestión y mantenimiento de equipos de TI en sucursal, desarrollado bajo arquitectura MVC en 4 capas con PHP 8+ (OCI8), Oracle Database (PL/SQL), Docker y agentes modulares con Gemini API.',
     tags: ['PHP 8 (OCI8)', 'Oracle PL/SQL', 'MVC 4 Capas', 'Gemini AI', 'Docker', 'RBAC'],
-    // Resumen ágil para el Drawer lateral
     drawerSummary: {
       architecture: [
         'Arquitectura MVC en 4 capas con Front Controller único (public/index.php)',
@@ -31,7 +202,6 @@ const projectsData = [
       ],
       highlight: 'Cero SQL directo desde PHP: toda persistencia pasa por paquetes PL/SQL con bajas lógicas y cierres atómicos en cadena.'
     },
-    // Información extendida estructurada para proyecto.html
     fullDetails: {
       problemAndSolution: 'Diseñado para centralizar el ciclo de vida del inventario tecnológico, órdenes de mantenimiento y reparaciones en taller de una sucursal corporativa. Resuelve la integridad de datos delegando el 100% de la lógica transaccional a Oracle Database mediante paquetes PL/SQL encapsulados.',
       architectureLayers: [
