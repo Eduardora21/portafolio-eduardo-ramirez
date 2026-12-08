@@ -190,7 +190,7 @@ const projectsData = [
       { src: 'assets/img/dunder-mifflin/dunder-5.png', caption: 'Agente IA de Taller y diagnósticos técnicos automatizados' }
     ],
     liveUrl: null,
-    repoUrl: 'https://github.com/Eduardora21',
+    repoUrl: 'https://github.com/Eduardora21/dunder-mifflin-mantenimiento',
     summary: 'Sistema web corporativo para la gestión y mantenimiento de equipos de TI en sucursal, desarrollado bajo arquitectura MVC en 4 capas con PHP 8+ (OCI8), Oracle Database (PL/SQL), Docker y agentes modulares con Gemini API.',
     tags: ['PHP 8 (OCI8)', 'Oracle PL/SQL', 'MVC 4 Capas', 'Gemini AI', 'Docker', 'RBAC'],
     drawerSummary: {

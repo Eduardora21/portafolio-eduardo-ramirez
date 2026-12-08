@@ -1,5 +1,5 @@
 // =========================================================================
-// 1. RENDERIZADO DE CARRUSEL ESTELAR Y GRID COMPACTO
+// 1. RENDERIZADO DE CARRUSEL ESTELAR (CON AUTOPLAY Y FLECHAS RESALTADAS)
 // =========================================================================
 const featuredWrapper = document.getElementById('featured-carousel-wrapper');
 const featuredContainer = document.getElementById('featured-carousel');
@@ -7,6 +7,8 @@ const projectsGrid = document.getElementById('projects-grid');
 const filterButtons = document.querySelectorAll('.filter-btn');
 
 let currentSlideIndex = 0;
+let carouselAutoplayTimer = null;
+let isCarouselHovered = false;
 
 function getMainPortfolioProjects() {
   const rentabilidad = typeof internshipProjectsData !== 'undefined'
@@ -45,7 +47,26 @@ function getProjectActionLink(project) {
   return '';
 }
 
-function renderFeaturedCarousel(featuredList) {
+function startCarouselAutoplay(featuredList) {
+  stopCarouselAutoplay();
+  if (!featuredList || featuredList.length <= 1) return;
+
+  carouselAutoplayTimer = setInterval(() => {
+    if (!isCarouselHovered) {
+      currentSlideIndex = (currentSlideIndex + 1) % featuredList.length;
+      renderFeaturedCarousel(featuredList, false);
+    }
+  }, 6000);
+}
+
+function stopCarouselAutoplay() {
+  if (carouselAutoplayTimer) {
+    clearInterval(carouselAutoplayTimer);
+    carouselAutoplayTimer = null;
+  }
+}
+
+function renderFeaturedCarousel(featuredList, resetTimer = true) {
   if (!featuredContainer || featuredList.length === 0) return;
 
   const project = featuredList[currentSlideIndex];
@@ -54,21 +75,25 @@ function renderFeaturedCarousel(featuredList) {
     : '★ Proyecto Estelar';
 
   featuredContainer.innerHTML = `
-    <article class="spotlight-card bg-cyber-card border border-cyber-neon/35 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(0,240,255,0.08)] transition-all">
-      <!-- Barra superior de control del Carrusel -->
-      <div class="bg-black/80 px-5 py-2.5 border-b border-white/10 flex items-center justify-between font-mono text-xs">
+    <article class="spotlight-card bg-cyber-card border border-cyber-neon/40 rounded-2xl overflow-hidden shadow-[0_0_35px_rgba(0,240,255,0.1)] transition-all">
+      <!-- Barra superior de control del Carrusel con flechas resaltadas -->
+      <div class="bg-black/90 px-5 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
         <span class="text-cyber-neon font-bold">${ribbonLabel}</span>
         
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3.5 ml-auto">
           <div class="flex items-center gap-1.5">
             ${featuredList.map((_, idx) => `
-              <button data-slide-to="${idx}" aria-label="Ir al proyecto ${idx + 1}" class="carousel-dot h-2 rounded-full transition-all ${idx === currentSlideIndex ? 'w-6 bg-cyber-neon' : 'w-2 bg-white/25 hover:bg-white/50'}"></button>
+              <button data-slide-to="${idx}" aria-label="Ir al proyecto ${idx + 1}" class="carousel-dot h-2.5 rounded-full transition-all ${idx === currentSlideIndex ? 'w-7 bg-cyber-neon shadow-[0_0_10px_#00f0ff]' : 'w-2.5 bg-white/30 hover:bg-white/60'}"></button>
             `).join('')}
           </div>
-          <span class="text-slate-400 text-[11px]">${currentSlideIndex + 1} / ${featuredList.length}</span>
-          <div class="flex items-center gap-1.5">
-            <button id="carousel-prev" aria-label="Anterior" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-cyber-neon hover:text-black border border-white/15 flex items-center justify-center transition-colors">←</button>
-            <button id="carousel-next" aria-label="Siguiente" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-cyber-neon hover:text-black border border-white/15 flex items-center justify-center transition-colors">→</button>
+          <span class="text-slate-300 font-bold text-xs">${currentSlideIndex + 1} / ${featuredList.length}</span>
+          <div class="flex items-center gap-2">
+            <button id="carousel-prev" aria-label="Proyecto anterior" title="Anterior" class="w-9 h-9 rounded-xl bg-cyber-neon/15 hover:bg-cyber-neon text-cyber-neon hover:text-black border border-cyber-neon/50 hover:border-cyber-neon shadow-[0_0_15px_rgba(0,240,255,0.2)] flex items-center justify-center text-base font-extrabold transition-all">
+              ←
+            </button>
+            <button id="carousel-next" aria-label="Siguiente proyecto" title="Siguiente" class="w-9 h-9 rounded-xl bg-cyber-neon/15 hover:bg-cyber-neon text-cyber-neon hover:text-black border border-cyber-neon/50 hover:border-cyber-neon shadow-[0_0_15px_rgba(0,240,255,0.2)] flex items-center justify-center text-base font-extrabold transition-all">
+              →
+            </button>
           </div>
         </div>
       </div>
@@ -122,28 +147,38 @@ function renderFeaturedCarousel(featuredList) {
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
       currentSlideIndex = (currentSlideIndex - 1 + featuredList.length) % featuredList.length;
-      renderFeaturedCarousel(featuredList);
-      bindDrawerButtons();
-      initSpotlight();
+      renderFeaturedCarousel(featuredList, true);
     });
   }
 
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
       currentSlideIndex = (currentSlideIndex + 1) % featuredList.length;
-      renderFeaturedCarousel(featuredList);
-      bindDrawerButtons();
-      initSpotlight();
+      renderFeaturedCarousel(featuredList, true);
     });
   }
 
   document.querySelectorAll('.carousel-dot').forEach(dot => {
     dot.addEventListener('click', () => {
       currentSlideIndex = parseInt(dot.getAttribute('data-slide-to'), 10);
-      renderFeaturedCarousel(featuredList);
-      bindDrawerButtons();
-      initSpotlight();
+      renderFeaturedCarousel(featuredList, true);
     });
+  });
+
+  bindDrawerButtons();
+  initSpotlight();
+
+  if (resetTimer) {
+    startCarouselAutoplay(featuredList);
+  }
+}
+
+if (featuredContainer) {
+  featuredContainer.addEventListener('mouseenter', () => {
+    isCarouselHovered = true;
+  });
+  featuredContainer.addEventListener('mouseleave', () => {
+    isCarouselHovered = false;
   });
 }
 
@@ -166,8 +201,9 @@ function renderProjects(filter = 'all') {
     gridList = portfolioList.filter(p => !p.featured);
 
     if (featuredWrapper) featuredWrapper.classList.remove('hidden');
-    renderFeaturedCarousel(featuredList);
+    renderFeaturedCarousel(featuredList, true);
   } else {
+    stopCarouselAutoplay();
     if (featuredWrapper) featuredWrapper.classList.add('hidden');
     gridList = portfolioList.filter(p => p.categories.includes(filter));
   }
