@@ -1,8 +1,12 @@
 // =========================================================================
-// 1. RENDERIZADO DE TARJETAS Y FILTROS (Módulo Rentabilidad + 6 Proyectos)
+// 1. RENDERIZADO DE CARRUSEL ESTELAR Y GRID COMPACTO
 // =========================================================================
+const featuredWrapper = document.getElementById('featured-carousel-wrapper');
+const featuredContainer = document.getElementById('featured-carousel');
 const projectsGrid = document.getElementById('projects-grid');
 const filterButtons = document.querySelectorAll('.filter-btn');
+
+let currentSlideIndex = 0;
 
 function getMainPortfolioProjects() {
   const rentabilidad = typeof internshipProjectsData !== 'undefined'
@@ -22,87 +26,196 @@ function getAllSearchableProjects() {
   return Array.from(map.values());
 }
 
-function renderProjects(filter = 'all') {
-  if (!projectsGrid) return;
+function getProjectActionLink(project) {
+  if (project.liveUrl) {
+    return `<a href="${project.liveUrl}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-cyber-neon hover:underline font-bold">
+      Sitio en vivo <span>↗</span>
+    </a>`;
+  }
+  if (project.repoUrl) {
+    return `<a href="${project.repoUrl}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-purple-400 hover:underline font-bold">
+      GitHub <span>↗</span>
+    </a>`;
+  }
+  if (project.badge) {
+    return `<span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 font-semibold">
+      ● ${project.badge}
+    </span>`;
+  }
+  return '';
+}
 
-  const portfolioList = getMainPortfolioProjects();
-  const filtered = filter === 'all'
-    ? portfolioList
-    : portfolioList.filter(p => p.categories.includes(filter));
+function renderFeaturedCarousel(featuredList) {
+  if (!featuredContainer || featuredList.length === 0) return;
 
-  projectsGrid.innerHTML = filtered.map(project => {
-    const isFeaturedClass = (project.featured && filter === 'all') ? 'md:col-span-2' : '';
-    const imageHeightClass = (project.featured && filter === 'all') ? 'h-56 sm:h-64' : 'h-48';
+  const project = featuredList[currentSlideIndex];
+  const ribbonLabel = project.id === 'mecsa-rentabilidad'
+    ? '★ Experiencia Corporativa · Grupo Mecsa'
+    : '★ Proyecto Estelar';
 
-    let actionLink = '';
-    if (project.liveUrl) {
-      actionLink = `<a href="${project.liveUrl}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-cyber-neon hover:underline font-bold">
-           Sitio en vivo <span>↗</span>
-         </a>`;
-    } else if (project.repoUrl) {
-      actionLink = `<a href="${project.repoUrl}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-purple-400 hover:underline font-bold">
-           GitHub <span>↗</span>
-         </a>`;
-    } else if (project.badge) {
-      actionLink = `<span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 font-semibold">
-           ● ${project.badge}
-         </span>`;
-    }
+  featuredContainer.innerHTML = `
+    <article class="spotlight-card bg-cyber-card border border-cyber-neon/35 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(0,240,255,0.08)] transition-all">
+      <!-- Barra superior de control del Carrusel -->
+      <div class="bg-black/80 px-5 py-2.5 border-b border-white/10 flex items-center justify-between font-mono text-xs">
+        <span class="text-cyber-neon font-bold">${ribbonLabel}</span>
+        
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            ${featuredList.map((_, idx) => `
+              <button data-slide-to="${idx}" aria-label="Ir al proyecto ${idx + 1}" class="carousel-dot h-2 rounded-full transition-all ${idx === currentSlideIndex ? 'w-6 bg-cyber-neon' : 'w-2 bg-white/25 hover:bg-white/50'}"></button>
+            `).join('')}
+          </div>
+          <span class="text-slate-400 text-[11px]">${currentSlideIndex + 1} / ${featuredList.length}</span>
+          <div class="flex items-center gap-1.5">
+            <button id="carousel-prev" aria-label="Anterior" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-cyber-neon hover:text-black border border-white/15 flex items-center justify-center transition-colors">←</button>
+            <button id="carousel-next" aria-label="Siguiente" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-cyber-neon hover:text-black border border-white/15 flex items-center justify-center transition-colors">→</button>
+          </div>
+        </div>
+      </div>
 
-    const ribbonLabel = project.id === 'mecsa-rentabilidad'
-      ? '★ Experiencia Corporativa · Grupo Mecsa'
-      : '★ Proyecto Estelar';
+      <!-- Diseño horizontal compacto (Imagen izquierda + Info derecha) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <a href="proyecto.html?id=${project.id}" class="lg:col-span-5 block h-52 sm:h-60 lg:h-auto bg-black/70 overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10 relative group">
+          <img src="${project.cover}" alt="${project.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute bottom-3 right-3 bg-black/85 backdrop-blur-md border border-white/15 text-slate-200 font-mono text-[10px] px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+            Ver ${project.gallery.length} evidencias →
+          </span>
+        </a>
 
-    return `
-      <article class="spotlight-card bg-cyber-card border border-white/10 hover:border-cyber-neon/50 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between group ${isFeaturedClass}">
-        <div>
-          <a href="proyecto.html?id=${project.id}" class="block ${imageHeightClass} bg-black/70 overflow-hidden border-b border-white/10 relative">
-            <img src="${project.cover}" alt="${project.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
-            ${project.featured ? `<span class="absolute top-3 left-3 bg-black/85 backdrop-blur-md border border-cyber-neon/50 text-cyber-neon font-mono text-[10px] px-2.5 py-1 rounded-full">${ribbonLabel}</span>` : ''}
-            <span class="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md border border-white/15 text-slate-200 font-mono text-[10px] px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
-              Ver ${project.gallery.length} evidencias →
-            </span>
-          </a>
-          
-          <div class="p-6 space-y-3">
+        <div class="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
             <div>
               <a href="proyecto.html?id=${project.id}" class="inline-block">
-                <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyber-neon transition-colors">${project.title}</h3>
+                <h3 class="text-xl sm:text-2xl font-bold text-white hover:text-cyber-neon transition-colors">${project.title}</h3>
               </a>
-              <p class="font-mono text-[11px] text-slate-400 mt-0.5">${project.subtitle}</p>
+              <p class="font-mono text-xs text-purple-400 mt-0.5">${project.subtitle}</p>
             </div>
-            
-            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed line-clamp-3">
               ${project.summary}
             </p>
-            
+
             <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px]">
               ${project.tags.map(tag => `<span class="bg-white/[0.04] text-slate-300 border border-white/10 px-2 py-0.5 rounded-md">${tag}</span>`).join('')}
             </div>
           </div>
-        </div>
 
-        <div class="px-6 py-4 bg-white/[0.02] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-4">
-            ${actionLink}
-            <a href="proyecto.html?id=${project.id}" class="inline-flex items-center gap-1 text-xs font-mono text-slate-300 hover:text-white transition-colors">
-              Galería (${project.gallery.length})
-            </a>
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-4">
+              ${getProjectActionLink(project)}
+              <a href="proyecto.html?id=${project.id}" class="inline-flex items-center gap-1 text-xs font-mono text-slate-300 hover:text-white transition-colors">
+                Galería (${project.gallery.length})
+              </a>
+            </div>
+            <button data-drawer-id="${project.id}" class="open-drawer-btn font-mono text-xs bg-cyber-neon/10 hover:bg-cyber-neon text-cyber-neon hover:text-black border border-cyber-neon/40 px-3.5 py-1.5 rounded-lg transition-all font-bold">
+              Ver arquitectura →
+            </button>
           </div>
-          <button data-drawer-id="${project.id}" class="open-drawer-btn font-mono text-xs bg-white/5 hover:bg-cyber-neon/15 text-slate-200 hover:text-cyber-neon border border-white/10 hover:border-cyber-neon/40 px-3 py-1.5 rounded-lg transition-all">
-            Ver arquitectura →
-          </button>
         </div>
-      </article>
-    `;
-  }).join('');
+      </div>
+    </article>
+  `;
 
+  // Eventos de navegación del carrusel
+  const prevBtn = document.getElementById('carousel-prev');
+  const nextBtn = document.getElementById('carousel-next');
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      currentSlideIndex = (currentSlideIndex - 1 + featuredList.length) % featuredList.length;
+      renderFeaturedCarousel(featuredList);
+      bindDrawerButtons();
+      initSpotlight();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      currentSlideIndex = (currentSlideIndex + 1) % featuredList.length;
+      renderFeaturedCarousel(featuredList);
+      bindDrawerButtons();
+      initSpotlight();
+    });
+  }
+
+  document.querySelectorAll('.carousel-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      currentSlideIndex = parseInt(dot.getAttribute('data-slide-to'), 10);
+      renderFeaturedCarousel(featuredList);
+      bindDrawerButtons();
+      initSpotlight();
+    });
+  });
+}
+
+function bindDrawerButtons() {
   document.querySelectorAll('.open-drawer-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       openProjectDrawer(btn.getAttribute('data-drawer-id'));
     });
   });
+}
 
+function renderProjects(filter = 'all') {
+  if (!projectsGrid) return;
+
+  const portfolioList = getMainPortfolioProjects();
+  let gridList = [];
+
+  if (filter === 'all') {
+    const featuredList = portfolioList.filter(p => p.featured);
+    gridList = portfolioList.filter(p => !p.featured);
+
+    if (featuredWrapper) featuredWrapper.classList.remove('hidden');
+    renderFeaturedCarousel(featuredList);
+  } else {
+    if (featuredWrapper) featuredWrapper.classList.add('hidden');
+    gridList = portfolioList.filter(p => p.categories.includes(filter));
+  }
+
+  projectsGrid.innerHTML = gridList.map(project => `
+    <article class="spotlight-card bg-cyber-card border border-white/10 hover:border-cyber-neon/50 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between group">
+      <div>
+        <a href="proyecto.html?id=${project.id}" class="block h-44 bg-black/70 overflow-hidden border-b border-white/10 relative">
+          <img src="${project.cover}" alt="${project.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md border border-white/15 text-slate-200 font-mono text-[10px] px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+            Ver ${project.gallery.length} fotos →
+          </span>
+        </a>
+        
+        <div class="p-5 space-y-2.5">
+          <div>
+            <a href="proyecto.html?id=${project.id}" class="inline-block">
+              <h3 class="text-lg font-bold text-white group-hover:text-cyber-neon transition-colors">${project.title}</h3>
+            </a>
+            <p class="font-mono text-[11px] text-slate-400 mt-0.5">${project.subtitle}</p>
+          </div>
+          
+          <p class="text-slate-300 text-xs leading-relaxed line-clamp-3">
+            ${project.summary}
+          </p>
+          
+          <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px]">
+            ${project.tags.map(tag => `<span class="bg-white/[0.04] text-slate-300 border border-white/10 px-2 py-0.5 rounded-md">${tag}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-white/[0.02] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          ${getProjectActionLink(project)}
+          <a href="proyecto.html?id=${project.id}" class="inline-flex items-center gap-1 text-xs font-mono text-slate-300 hover:text-white transition-colors">
+            Galería (${project.gallery.length})
+          </a>
+        </div>
+        <button data-drawer-id="${project.id}" class="open-drawer-btn font-mono text-xs bg-white/5 hover:bg-cyber-neon/15 text-slate-200 hover:text-cyber-neon border border-white/10 hover:border-cyber-neon/40 px-3 py-1.5 rounded-lg transition-all">
+          Ver arquitectura →
+        </button>
+      </div>
+    </article>
+  `).join('');
+
+  bindDrawerButtons();
   initSpotlight();
 }
 
