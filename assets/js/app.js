@@ -567,6 +567,119 @@ if (contactForm) {
   });
 }
 
+// =========================================================================
+// 5. AGENTE IA - WIDGET DE CHAT CON GEMINI REAL
+// =========================================================================
+const aiChatToggle = document.getElementById('ai-chat-toggle');
+const aiChatBox = document.getElementById('ai-chat-box');
+const aiChatClose = document.getElementById('ai-chat-close');
+const aiMessagesContainer = document.getElementById('ai-messages-container');
+const aiUserInput = document.getElementById('ai-user-input');
+const aiSendBtn = document.getElementById('ai-send-btn');
+
+const WORKER_URL = "https://eduardo-gemini-ai.ramirezreynosae.workers.dev";
+
+let chatHistory = [];
+
+if (aiChatToggle && aiChatBox) {
+  aiChatToggle.addEventListener('click', () => {
+    aiChatBox.classList.toggle('hidden');
+    aiChatBox.classList.toggle('flex');
+    if (aiChatBox.classList.contains('flex') && aiUserInput) {
+      aiUserInput.focus();
+    }
+  });
+}
+
+if (aiChatClose && aiChatBox) {
+  aiChatClose.addEventListener('click', () => {
+    aiChatBox.classList.add('hidden');
+    aiChatBox.classList.remove('flex');
+  });
+}
+
+function appendAiMessage(role, text) {
+  if (!aiMessagesContainer) return;
+  const isUser = role === 'user';
+  const div = document.createElement('div');
+  div.className = `flex items-start gap-2 max-w-[85%] ${isUser ? 'ml-auto flex-row-reverse' : ''}`;
+  
+  div.innerHTML = `
+    <div class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs ${isUser ? 'bg-purple-500/20 border border-purple-500/50 text-purple-300' : 'bg-cyber-neon/15 border border-cyber-neon/40'}">
+      ${isUser ? '👤' : '🤖'}
+    </div>
+    <div class="p-2.5 rounded-2xl text-xs leading-relaxed ${isUser ? 'bg-cyber-purple/20 border border-purple-500/30 text-slate-100' : 'bg-white/[0.04] border border-white/5 text-slate-200'}">
+      ${text}
+    </div>
+  `;
+  aiMessagesContainer.appendChild(div);
+  aiMessagesContainer.scrollTop = aiMessagesContainer.scrollHeight;
+}
+
+async function sendAiMessage(messageText) {
+  if (!messageText.trim() || !aiMessagesContainer) return;
+
+  appendAiMessage('user', messageText);
+  if (aiUserInput) aiUserInput.value = '';
+
+  const typingDiv = document.createElement('div');
+  typingDiv.className = 'flex items-start gap-2 max-w-[85%] typing-indicator';
+  typingDiv.innerHTML = `
+    <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-neon/15 border border-cyber-neon/40 flex items-center justify-center text-xs">🤖</div>
+    <div class="p-2.5 rounded-2xl bg-white/[0.04] border border-white/5 text-slate-400 text-xs flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-bounce" style="animation-delay: 0s"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-bounce" style="animation-delay: 0.2s"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-bounce" style="animation-delay: 0.4s"></span>
+    </div>
+  `;
+  aiMessagesContainer.appendChild(typingDiv);
+  aiMessagesContainer.scrollTop = aiMessagesContainer.scrollHeight;
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: messageText, history: chatHistory })
+    });
+
+    const data = await res.json();
+    typingDiv.remove();
+
+    if (data.reply) {
+      appendAiMessage('model', data.reply);
+      chatHistory.push({ role: 'user', text: messageText });
+      chatHistory.push({ role: 'model', text: data.reply });
+    } else {
+      appendAiMessage('model', 'Lo siento, hubo un problema al obtener la respuesta.');
+    }
+  } catch (err) {
+    typingDiv.remove();
+    appendAiMessage('model', 'No pude comunicarme con el asistente. Verifica la conexión o el Worker.');
+  }
+}
+
+if (aiSendBtn && aiUserInput) {
+  aiSendBtn.addEventListener('click', () => {
+    sendAiMessage(aiUserInput.value);
+  });
+
+  aiUserInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      sendAiMessage(aiUserInput.value);
+    }
+  });
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('ai-suggest-btn')) {
+    sendAiMessage(e.target.textContent);
+    e.target.remove();
+  }
+});
+
+// =========================================================================
+// 6. INICIALIZACIÓN
+// =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
   renderProjects('all');
   initSpotlight();
