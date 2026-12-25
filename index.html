@@ -515,13 +515,17 @@
   <aside id="project-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-cyber-card border-l border-cyber-neon/30 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between overflow-y-auto">
     <div id="drawer-content" class="p-6 sm:p-8 space-y-6"></div>
   </aside>
-
-  <!-- AGENTE IA CHAT FLOTANTE -->
+  
+<!-- AGENTE IA CHAT FLOTANTE -->
   <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-    <!-- Botón flotante -->
-    <button id="ai-chat-toggle" class="relative group w-14 h-14 rounded-full bg-gradient-to-tr from-cyber-neon to-purple-600 text-black flex items-center justify-center shadow-[0_0_25px_rgba(0,240,255,0.4)] hover:scale-105 transition-transform duration-200">
+    <!-- Botón flotante con SVG Terminal/Chat -->
+    <button id="ai-chat-toggle" aria-label="Abrir asistente de Eduardo" class="relative group w-14 h-14 rounded-full bg-gradient-to-tr from-cyber-neon to-purple-600 text-black flex items-center justify-center shadow-[0_0_25px_rgba(0,240,255,0.4)] hover:scale-105 transition-transform duration-200">
       <span class="absolute -inset-0.5 bg-cyan-400 rounded-full blur opacity-40 group-hover:opacity-75 transition"></span>
-      <span class="relative text-2xl">🤖</span>
+      <svg class="relative w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        <polyline points="8 9 11 11.5 8 14"></polyline>
+        <line x1="13" y1="14" x2="16" y2="14"></line>
+      </svg>
       <span class="absolute -top-1 -right-1 w-4 h-4 bg-emerald-400 border-2 border-cyber-bg rounded-full animate-pulse"></span>
     </button>
 
@@ -529,8 +533,11 @@
     <div id="ai-chat-box" class="hidden flex-col w-[350px] sm:w-[380px] h-[500px] bg-cyber-card border border-cyber-neon/35 rounded-2xl shadow-[0_0_40px_rgba(0,240,255,0.15)] overflow-hidden mt-3 transition-all duration-200">
       <div class="bg-black/90 p-4 border-b border-white/10 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="relative w-8 h-8 rounded-full bg-cyber-neon/15 border border-cyber-neon/50 flex items-center justify-center text-base">
-            🤖
+          <div class="relative w-8 h-8 rounded-full bg-cyber-neon/15 border border-cyber-neon/50 flex items-center justify-center text-cyber-neon">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
           </div>
           <div>
             <h4 class="text-xs font-bold text-white leading-none">Asistente IA de Eduardo</h4>
@@ -544,7 +551,7 @@
 
       <div id="ai-messages-container" class="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs">
         <div class="flex items-start gap-2 max-w-[85%]">
-          <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-neon/15 border border-cyber-neon/40 flex items-center justify-center text-xs">🤖</div>
+          <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-neon/15 border border-cyber-neon/40 flex items-center justify-center text-cyber-neon font-mono text-[10px] font-bold">&gt;_</div>
           <div class="p-2.5 rounded-2xl bg-white/[0.04] border border-white/5 text-slate-200 leading-relaxed">
             ¡Hola! Soy el asistente de Eduardo. Pregúntame lo que quieras sobre su experiencia en Grupo Mecsa, proyectos o habilidades.
           </div>
@@ -562,7 +569,7 @@
       </div>
     </div>
   </div>
-
+  
   <footer class="text-center py-6 text-xs font-mono text-slate-500 border-t border-white/10 mt-auto">
     © 2026 Eduardo Ramírez • Ingeniería en Sistemas de la Computación
   </footer>
