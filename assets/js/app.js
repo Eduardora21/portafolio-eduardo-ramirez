@@ -598,18 +598,34 @@ if (aiChatClose && aiChatBox) {
   });
 }
 
+function formatAiText(text) {
+  return text
+    // Convertir enlaces Markdown [texto](url) en <a> cliqueables
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, '<a href="$2" target="_blank" class="text-cyber-neon underline hover:text-sky-300">$1</a>')
+    // Convertir negritas **texto**
+    .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
+    // Convertir código en línea `codigo`
+    .replace(/`([^`]+)`/g, '<code class="font-mono text-[11px] bg-black/40 text-cyber-neon px-1 py-0.5 rounded">$1</code>')
+    // Convertir viñetas * al inicio de línea
+    .replace(/^\*\s+/gm, '• ')
+    // Respetar saltos de línea
+    .replace(/\n/g, '<br>');
+}
+
 function appendAiMessage(role, text) {
   if (!aiMessagesContainer) return;
   const isUser = role === 'user';
   const div = document.createElement('div');
   div.className = `flex items-start gap-2 max-w-[85%] ${isUser ? 'ml-auto flex-row-reverse' : ''}`;
   
+  const formattedContent = isUser ? text : formatAiText(text);
+
   div.innerHTML = `
-    <div class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs ${isUser ? 'bg-purple-500/20 border border-purple-500/50 text-purple-300' : 'bg-cyber-neon/15 border border-cyber-neon/40'}">
-      ${isUser ? '👤' : '🤖'}
+    <div class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs ${isUser ? 'bg-purple-500/20 border border-purple-500/50 text-purple-300' : 'bg-cyber-neon/15 border border-cyber-neon/40 text-cyber-neon font-mono text-[10px] font-bold'}">
+      ${isUser ? '👤' : '&gt;_'}
     </div>
     <div class="p-2.5 rounded-2xl text-xs leading-relaxed ${isUser ? 'bg-cyber-purple/20 border border-purple-500/30 text-slate-100' : 'bg-white/[0.04] border border-white/5 text-slate-200'}">
-      ${text}
+      ${formattedContent}
     </div>
   `;
   aiMessagesContainer.appendChild(div);
@@ -625,7 +641,7 @@ async function sendAiMessage(messageText) {
   const typingDiv = document.createElement('div');
   typingDiv.className = 'flex items-start gap-2 max-w-[85%] typing-indicator';
   typingDiv.innerHTML = `
-    <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-neon/15 border border-cyber-neon/40 flex items-center justify-center text-xs">🤖</div>
+    <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-neon/15 border border-cyber-neon/40 flex items-center justify-center text-cyber-neon font-mono text-[10px] font-bold">&gt;_</div>
     <div class="p-2.5 rounded-2xl bg-white/[0.04] border border-white/5 text-slate-400 text-xs flex items-center gap-1.5">
       <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-bounce" style="animation-delay: 0s"></span>
       <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-bounce" style="animation-delay: 0.2s"></span>

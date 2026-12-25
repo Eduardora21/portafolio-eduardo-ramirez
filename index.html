@@ -515,59 +515,58 @@
   <aside id="project-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-cyber-card border-l border-cyber-neon/30 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between overflow-y-auto">
     <div id="drawer-content" class="p-6 sm:p-8 space-y-6"></div>
   </aside>
-  
+
 <!-- AGENTE IA CHAT FLOTANTE -->
   <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-    <!-- Botón flotante con SVG Terminal/Chat -->
-    <button id="ai-chat-toggle" aria-label="Abrir asistente de Eduardo" class="relative group w-14 h-14 rounded-full bg-gradient-to-tr from-cyber-neon to-purple-600 text-black flex items-center justify-center shadow-[0_0_25px_rgba(0,240,255,0.4)] hover:scale-105 transition-transform duration-200">
-      <span class="absolute -inset-0.5 bg-cyan-400 rounded-full blur opacity-40 group-hover:opacity-75 transition"></span>
-      <svg class="relative w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        <polyline points="8 9 11 11.5 8 14"></polyline>
-        <line x1="13" y1="14" x2="16" y2="14"></line>
-      </svg>
-      <span class="absolute -top-1 -right-1 w-4 h-4 bg-emerald-400 border-2 border-cyber-bg rounded-full animate-pulse"></span>
-    </button>
-
-    <!-- Ventana de Chat (Oculta por defecto) -->
-    <div id="ai-chat-box" class="hidden flex-col w-[350px] sm:w-[380px] h-[500px] bg-cyber-card border border-cyber-neon/35 rounded-2xl shadow-[0_0_40px_rgba(0,240,255,0.15)] overflow-hidden mt-3 transition-all duration-200">
-      <div class="bg-black/90 p-4 border-b border-white/10 flex items-center justify-between">
+    <!-- Ventana de Chat (Ahora se abre HACIA ARRIBA del botón) -->
+    <div id="ai-chat-box" class="hidden flex-col w-[340px] sm:w-[370px] h-[480px] bg-cyber-card border border-white/15 rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.65)] overflow-hidden mb-3 transition-all duration-200">
+      <div class="bg-black/90 px-4 py-3.5 border-b border-white/10 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="relative w-8 h-8 rounded-full bg-cyber-neon/15 border border-cyber-neon/50 flex items-center justify-center text-cyber-neon">
+          <div class="w-8 h-8 rounded-full bg-cyber-elevated border border-cyber-neon/40 flex items-center justify-center text-cyber-neon">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="4 17 10 11 4 5"></polyline>
               <line x1="12" y1="19" x2="20" y2="19"></line>
             </svg>
           </div>
           <div>
-            <h4 class="text-xs font-bold text-white leading-none">Asistente IA de Eduardo</h4>
-            <span class="text-[9px] font-mono text-emerald-400 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Gemini AI • En línea
+            <h4 class="text-xs font-bold text-white leading-none">Asistente de Eduardo</h4>
+            <span class="text-[10px] font-mono text-slate-400 flex items-center gap-1.5 mt-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Gemini AI • En línea
             </span>
           </div>
         </div>
-        <button id="ai-chat-close" class="text-slate-400 hover:text-white text-xs font-mono bg-white/5 px-2 py-1 rounded-md">✕</button>
+        <button id="ai-chat-close" class="text-slate-400 hover:text-white text-xs font-mono bg-white/5 hover:bg-white/10 px-2 py-1 rounded-md transition-colors">✕</button>
       </div>
 
       <div id="ai-messages-container" class="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs">
         <div class="flex items-start gap-2 max-w-[85%]">
-          <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-neon/15 border border-cyber-neon/40 flex items-center justify-center text-cyber-neon font-mono text-[10px] font-bold">&gt;_</div>
+          <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-elevated border border-cyber-neon/35 flex items-center justify-center text-cyber-neon font-mono text-[10px] font-bold">&gt;_</div>
           <div class="p-2.5 rounded-2xl bg-white/[0.04] border border-white/5 text-slate-200 leading-relaxed">
-            ¡Hola! Soy el asistente de Eduardo. Pregúntame lo que quieras sobre su experiencia en Grupo Mecsa, proyectos o habilidades.
+            ¡Hola! Soy el asistente de Eduardo. Pregúntame sobre su experiencia en Grupo Mecsa, proyectos o habilidades.
           </div>
         </div>
         <div class="flex flex-col gap-1.5 pt-2 pl-8">
-          <button class="ai-suggest-btn text-left text-[11px] font-mono bg-white/5 hover:bg-cyber-neon/15 text-slate-300 hover:text-cyber-neon border border-white/10 hover:border-cyber-neon/40 px-3 py-1.5 rounded-lg transition-all">¿Qué hizo en Grupo Mecsa?</button>
-          <button class="ai-suggest-btn text-left text-[11px] font-mono bg-white/5 hover:bg-cyber-neon/15 text-slate-300 hover:text-cyber-neon border border-white/10 hover:border-cyber-neon/40 px-3 py-1.5 rounded-lg transition-all">Háblame de su proyecto Dunder Mifflin</button>
-          <button class="ai-suggest-btn text-left text-[11px] font-mono bg-white/5 hover:bg-cyber-neon/15 text-slate-300 hover:text-cyber-neon border border-white/10 hover:border-cyber-neon/40 px-3 py-1.5 rounded-lg transition-all">¿Qué tecnologías domina?</button>
+          <button class="ai-suggest-btn text-left text-[11px] font-mono bg-white/5 hover:bg-cyber-neon/10 text-slate-300 hover:text-cyber-neon border border-white/10 hover:border-cyber-neon/40 px-3 py-1.5 rounded-lg transition-all">¿Qué hizo en Grupo Mecsa?</button>
+          <button class="ai-suggest-btn text-left text-[11px] font-mono bg-white/5 hover:bg-cyber-neon/10 text-slate-300 hover:text-cyber-neon border border-white/10 hover:border-cyber-neon/40 px-3 py-1.5 rounded-lg transition-all">Háblame de su proyecto Dunder Mifflin</button>
+          <button class="ai-suggest-btn text-left text-[11px] font-mono bg-white/5 hover:bg-cyber-neon/10 text-slate-300 hover:text-cyber-neon border border-white/10 hover:border-cyber-neon/40 px-3 py-1.5 rounded-lg transition-all">¿Qué tecnologías domina?</button>
         </div>
       </div>
 
-      <div class="p-3 bg-black/40 border-t border-white/10 flex gap-2">
-        <input type="text" id="ai-user-input" class="flex-1 bg-black/60 border border-white/10 focus:border-cyber-neon rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none" placeholder="Pregunta sobre Eduardo...">
+      <div class="p-3 bg-black/50 border-t border-white/10 flex gap-2">
+        <input type="text" id="ai-user-input" class="flex-1 bg-cyber-bg border border-white/10 focus:border-cyber-neon/60 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none transition-colors" placeholder="Pregunta sobre Eduardo...">
         <button id="ai-send-btn" class="bg-cyber-neon hover:bg-sky-300 text-black font-bold px-3.5 rounded-xl text-xs transition-colors">Enviar</button>
       </div>
     </div>
+
+    <!-- Botón flotante circular sobrio (oscuro + borde cian fino) -->
+    <button id="ai-chat-toggle" aria-label="Abrir asistente de Eduardo" class="relative w-14 h-14 rounded-full bg-cyber-card hover:bg-cyber-elevated border border-cyber-neon/50 hover:border-cyber-neon text-cyber-neon flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.6),0_0_16px_rgba(0,240,255,0.15)] hover:scale-105 transition-all duration-200">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        <polyline points="8 9 11 11.5 8 14"></polyline>
+        <line x1="13" y1="14" x2="16" y2="14"></line>
+      </svg>
+      <span class="absolute top-0.5 right-0.5 w-3 h-3 bg-emerald-400 border-2 border-cyber-bg rounded-full"></span>
+    </button>
   </div>
   
   <footer class="text-center py-6 text-xs font-mono text-slate-500 border-t border-white/10 mt-auto">
