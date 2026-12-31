@@ -621,8 +621,8 @@ function appendAiMessage(role, text) {
   const formattedContent = isUser ? text : formatAiText(text);
 
   div.innerHTML = `
-    <div class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs ${isUser ? 'bg-purple-500/20 border border-purple-500/50 text-purple-300' : 'bg-cyber-neon/15 border border-cyber-neon/40 text-cyber-neon font-mono text-[10px] font-bold'}">
-      ${isUser ? '👤' : '&gt;_'}
+    <div class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs ${isUser ? 'bg-purple-500/20 border border-purple-500/50 text-purple-300' : 'bg-cyber-neon/15 border border-cyber-neon/40'}">
+      ${isUser ? '👤' : '🤖'}
     </div>
     <div class="p-2.5 rounded-2xl text-xs leading-relaxed ${isUser ? 'bg-cyber-purple/20 border border-purple-500/30 text-slate-100' : 'bg-white/[0.04] border border-white/5 text-slate-200'}">
       ${formattedContent}
@@ -641,7 +641,7 @@ async function sendAiMessage(messageText) {
   const typingDiv = document.createElement('div');
   typingDiv.className = 'flex items-start gap-2 max-w-[85%] typing-indicator';
   typingDiv.innerHTML = `
-    <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-neon/15 border border-cyber-neon/40 flex items-center justify-center text-cyber-neon font-mono text-[10px] font-bold">&gt;_</div>
+    <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-neon/15 border border-cyber-neon/40 flex items-center justify-center text-xs">🤖</div>
     <div class="p-2.5 rounded-2xl bg-white/[0.04] border border-white/5 text-slate-400 text-xs flex items-center gap-1.5">
       <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-bounce" style="animation-delay: 0s"></span>
       <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-bounce" style="animation-delay: 0.2s"></span>
@@ -694,11 +694,45 @@ document.addEventListener('click', (e) => {
 });
 
 // =========================================================================
-// 6. INICIALIZACIÓN
+// 6. MASCOTA INTERACTIVA (OJOS QUE SIGUEN EL CURSOR)
+// =========================================================================
+function initConsoleMascot() {
+  const mascot = document.getElementById('console-mascot');
+  if (!mascot) return;
+
+  const pupils = mascot.querySelectorAll('.mascot-pupil');
+  const maxMove = 3.2;
+
+  document.addEventListener('mousemove', (e) => {
+    const rect = mascot.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const deltaX = e.clientX - centerX;
+    const deltaY = e.clientY - centerY;
+    const angle = Math.atan2(deltaY, deltaX);
+    const distance = Math.min(maxMove, Math.hypot(deltaX, deltaY) / 45);
+
+    const moveX = Math.cos(angle) * distance;
+    const moveY = Math.sin(angle) * distance;
+
+    pupils.forEach(pupil => {
+      pupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    });
+  });
+
+  mascot.addEventListener('click', () => {
+    runCommand('ayuda');
+  });
+}
+
+// =========================================================================
+// 7. INICIALIZACIÓN
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
   renderProjects('all');
   initSpotlight();
+  initConsoleMascot();
   
   appendTerminalLine(`<p class="text-slate-300">Workspace inicializado • <span class="text-cyber-neon">7 proyectos</span> y experiencia en <span class="text-white">Grupo Mecsa</span> cargados.</p>`);
   appendTerminalLine(`<p class="text-slate-500">Escribe <span class="text-cyber-neon">ayuda</span> o <span class="text-cyber-neon">pasantia</span> para explorar los comandos disponibles.</p>`);

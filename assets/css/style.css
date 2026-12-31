@@ -103,3 +103,42 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Mascota Cyber en el borde superior derecho de la consola */
+.console-mascot {
+  position: absolute;
+  top: -50px;
+  right: 24px;
+  z-index: 20;
+  cursor: pointer;
+  transform-origin: bottom center;
+  animation: mascot-float 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 6px 14px rgba(0, 240, 255, 0.18));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.console-mascot:hover {
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.04);
+  filter: drop-shadow(0 10px 20px rgba(0, 240, 255, 0.35));
+}
+
+.mascot-pupil {
+  transition: transform 0.08s ease-out;
+}
+
+@keyframes mascot-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .console-mascot {
+    top: -46px;
+    right: 16px;
+  }
+}

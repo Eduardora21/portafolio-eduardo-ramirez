@@ -129,7 +129,40 @@
       </div>
 
       <!-- Columna Derecha: Terminal Interactiva Avanzada -->
-      <div class="lg:col-span-7 reveal">
+      <div class="lg:col-span-7 reveal relative mt-10 lg:mt-0">
+        <!-- Mascota Cyber asomándose en el borde superior derecho -->
+        <div id="console-mascot" class="console-mascot" title="¡Hola! Escribe 'ayuda' en la consola">
+          <svg viewBox="0 0 120 82" class="w-24 h-auto overflow-visible" aria-hidden="true">
+            <!-- Orejas -->
+            <polygon points="22,42 14,10 44,28" fill="#111119" stroke="#00f0ff" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="24,36 20,18 37,29" fill="#7c3aed" opacity="0.65"/>
+            <polygon points="98,42 106,10 76,28" fill="#111119" stroke="#00f0ff" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="96,36 100,18 83,29" fill="#7c3aed" opacity="0.65"/>
+
+            <!-- Cabeza -->
+            <rect x="18" y="26" width="84" height="52" rx="22" fill="#111119" stroke="#00f0ff" stroke-width="2.5"/>
+            <!-- Visor interno -->
+            <rect x="28" y="38" width="64" height="28" rx="12" fill="#09090e" stroke="#7c3aed" stroke-width="1.5"/>
+
+            <!-- Ojos (las pupilas siguen el mouse) -->
+            <g class="mascot-eye" transform="translate(44, 52)">
+              <circle r="7" fill="#00f0ff" opacity="0.18"/>
+              <circle class="mascot-pupil" cx="0" cy="0" r="4" fill="#00f0ff"/>
+            </g>
+            <g class="mascot-eye" transform="translate(76, 52)">
+              <circle r="7" fill="#00f0ff" opacity="0.18"/>
+              <circle class="mascot-pupil" cx="0" cy="0" r="4" fill="#00f0ff"/>
+            </g>
+
+            <!-- Boquita minimalista -->
+            <path d="M56,60 Q60,63 64,60" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"/>
+
+            <!-- Patitas apoyadas en el borde de la consola -->
+            <rect x="24" y="72" width="18" height="10" rx="5" fill="#181824" stroke="#00f0ff" stroke-width="2"/>
+            <rect x="78" y="72" width="18" height="10" rx="5" fill="#181824" stroke="#00f0ff" stroke-width="2"/>
+          </svg>
+        </div>
+
         <div class="bg-cyber-card border border-cyber-neon/30 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(0,240,255,0.08)]">
           
           <div class="bg-black/90 px-4 py-3 border-b border-white/10 flex items-center justify-between">
@@ -567,7 +600,7 @@
     <div id="drawer-content" class="p-6 sm:p-8 space-y-6"></div>
   </aside>
 
-<!-- AGENTE IA CHAT FLOTANTE -->
+  <!-- AGENTE IA CHAT FLOTANTE -->
   <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
     <!-- Ventana de Chat (Se abre hacia arriba del botón) -->
     <div id="ai-chat-box" class="hidden flex-col w-[340px] sm:w-[375px] h-[490px] bg-cyber-card border border-cyber-neon/35 rounded-2xl shadow-[0_0_40px_rgba(0,240,255,0.18)] overflow-hidden mb-3 transition-all duration-200">
