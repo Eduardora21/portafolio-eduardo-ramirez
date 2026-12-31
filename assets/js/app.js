@@ -581,6 +581,17 @@ const WORKER_URL = "https://eduardo-gemini-ai.ramirezreynosae.workers.dev";
 
 let chatHistory = [];
 
+const MASCOT_AVATAR_SVG = `
+  <svg viewBox="0 0 120 82" class="w-4 h-auto" aria-hidden="true">
+    <polygon points="22,42 14,10 44,28" fill="#111119" stroke="#00f0ff" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="98,42 106,10 76,28" fill="#111119" stroke="#00f0ff" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="18" y="26" width="84" height="52" rx="22" fill="#111119" stroke="#00f0ff" stroke-width="5"/>
+    <rect x="28" y="38" width="64" height="28" rx="12" fill="#09090e"/>
+    <circle cx="44" cy="52" r="6" fill="#00f0ff"/>
+    <circle cx="76" cy="52" r="6" fill="#00f0ff"/>
+  </svg>
+`;
+
 if (aiChatToggle && aiChatBox) {
   aiChatToggle.addEventListener('click', () => {
     aiChatBox.classList.toggle('hidden');
@@ -616,8 +627,8 @@ function appendAiMessage(role, text) {
   const formattedContent = isUser ? text : formatAiText(text);
 
   div.innerHTML = `
-    <div class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs ${isUser ? 'bg-purple-500/20 border border-purple-500/50 text-purple-300' : 'bg-cyber-neon/15 border border-cyber-neon/40'}">
-      ${isUser ? '👤' : '🤖'}
+    <div class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs ${isUser ? 'bg-purple-500/20 border border-purple-500/50 text-purple-300' : 'bg-cyber-bg border border-cyber-neon/40'}">
+      ${isUser ? '👤' : MASCOT_AVATAR_SVG}
     </div>
     <div class="p-2.5 rounded-2xl text-xs leading-relaxed ${isUser ? 'bg-cyber-purple/20 border border-purple-500/30 text-slate-100' : 'bg-white/[0.04] border border-white/5 text-slate-200'}">
       ${formattedContent}
@@ -636,7 +647,7 @@ async function sendAiMessage(messageText) {
   const typingDiv = document.createElement('div');
   typingDiv.className = 'flex items-start gap-2 max-w-[85%] typing-indicator';
   typingDiv.innerHTML = `
-    <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-neon/15 border border-cyber-neon/40 flex items-center justify-center text-xs">🤖</div>
+    <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-bg border border-cyber-neon/40 flex items-center justify-center">${MASCOT_AVATAR_SVG}</div>
     <div class="p-2.5 rounded-2xl bg-white/[0.04] border border-white/5 text-slate-400 text-xs flex items-center gap-1.5">
       <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-bounce" style="animation-delay: 0s"></span>
       <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-bounce" style="animation-delay: 0.2s"></span>

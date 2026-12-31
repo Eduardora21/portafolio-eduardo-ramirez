@@ -40,7 +40,7 @@
   </script>
 
   <!-- Estilos externos -->
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body class="bg-cyber-bg cyber-grid text-cyber-text font-sans min-h-screen flex flex-col selection:bg-cyber-neon selection:text-black overflow-x-hidden">
 
@@ -606,8 +606,18 @@
     <div id="ai-chat-box" class="hidden flex-col w-[340px] sm:w-[375px] h-[490px] bg-cyber-card border border-cyber-neon/35 rounded-2xl shadow-[0_0_40px_rgba(0,240,255,0.18)] overflow-hidden mb-3 transition-all duration-200">
       <div class="bg-black/90 p-4 border-b border-white/10 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="relative w-8 h-8 rounded-full bg-cyber-neon/15 border border-cyber-neon/50 flex items-center justify-center text-base">
-            🤖
+          <div class="relative w-8 h-8 rounded-full bg-cyber-bg border border-cyber-neon/50 flex items-center justify-center">
+            <svg viewBox="0 0 120 82" class="w-6 h-auto" aria-hidden="true">
+              <polygon points="22,42 14,10 44,28" fill="#111119" stroke="#00f0ff" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="24,36 20,18 37,29" fill="#7c3aed" opacity="0.75"/>
+              <polygon points="98,42 106,10 76,28" fill="#111119" stroke="#00f0ff" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="96,36 100,18 83,29" fill="#7c3aed" opacity="0.75"/>
+              <rect x="18" y="26" width="84" height="52" rx="22" fill="#111119" stroke="#00f0ff" stroke-width="4"/>
+              <rect x="28" y="38" width="64" height="28" rx="12" fill="#09090e" stroke="#7c3aed" stroke-width="2.5"/>
+              <circle cx="44" cy="52" r="5" fill="#00f0ff"/>
+              <circle cx="76" cy="52" r="5" fill="#00f0ff"/>
+              <path d="M56,60 Q60,63 64,60" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
           </div>
           <div>
             <h4 class="text-xs font-bold text-white leading-none">Asistente IA de Eduardo</h4>
@@ -621,7 +631,16 @@
 
       <div id="ai-messages-container" class="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs">
         <div class="flex items-start gap-2 max-w-[85%]">
-          <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-neon/15 border border-cyber-neon/40 flex items-center justify-center text-xs">🤖</div>
+          <div class="w-6 h-6 shrink-0 rounded-full bg-cyber-bg border border-cyber-neon/40 flex items-center justify-center">
+            <svg viewBox="0 0 120 82" class="w-4 h-auto" aria-hidden="true">
+              <polygon points="22,42 14,10 44,28" fill="#111119" stroke="#00f0ff" stroke-width="5" stroke-linejoin="round"/>
+              <polygon points="98,42 106,10 76,28" fill="#111119" stroke="#00f0ff" stroke-width="5" stroke-linejoin="round"/>
+              <rect x="18" y="26" width="84" height="52" rx="22" fill="#111119" stroke="#00f0ff" stroke-width="5"/>
+              <rect x="28" y="38" width="64" height="28" rx="12" fill="#09090e"/>
+              <circle cx="44" cy="52" r="6" fill="#00f0ff"/>
+              <circle cx="76" cy="52" r="6" fill="#00f0ff"/>
+            </svg>
+          </div>
           <div class="p-2.5 rounded-2xl bg-white/[0.04] border border-white/5 text-slate-200 leading-relaxed">
             ¡Hola! Soy el asistente de Eduardo. Pregúntame lo que quieras sobre su experiencia en Grupo Mecsa, proyectos o habilidades.
           </div>
@@ -639,11 +658,23 @@
       </div>
     </div>
 
-    <!-- Botón flotante con degradado celeste y emoji robot -->
-    <button id="ai-chat-toggle" aria-label="Abrir asistente de Eduardo" class="relative group w-14 h-14 rounded-full bg-gradient-to-tr from-cyber-neon to-purple-600 text-black flex items-center justify-center shadow-[0_0_25px_rgba(0,240,255,0.4)] hover:scale-105 transition-transform duration-200">
-      <span class="absolute -inset-0.5 bg-cyan-400 rounded-full blur opacity-40 group-hover:opacity-75 transition"></span>
-      <span class="relative text-2xl">🤖</span>
-      <span class="absolute -top-1 -right-1 w-4 h-4 bg-emerald-400 border-2 border-cyber-bg rounded-full animate-pulse"></span>
+    <!-- Botón flotante circular con la mascota cyber -->
+    <button id="ai-chat-toggle" aria-label="Abrir asistente de Eduardo" class="relative group w-14 h-14 rounded-full bg-gradient-to-tr from-cyber-neon to-purple-600 p-[2px] flex items-center justify-center shadow-[0_0_25px_rgba(0,240,255,0.4)] hover:scale-105 transition-transform duration-200">
+      <span class="absolute -inset-0.5 bg-cyan-400 rounded-full blur opacity-35 group-hover:opacity-70 transition"></span>
+      <span class="relative w-full h-full rounded-full bg-cyber-bg flex items-center justify-center">
+        <svg viewBox="0 0 120 82" class="w-9 h-auto" aria-hidden="true">
+          <polygon points="22,42 14,10 44,28" fill="#111119" stroke="#00f0ff" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="24,36 20,18 37,29" fill="#7c3aed" opacity="0.75"/>
+          <polygon points="98,42 106,10 76,28" fill="#111119" stroke="#00f0ff" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="96,36 100,18 83,29" fill="#7c3aed" opacity="0.75"/>
+          <rect x="18" y="26" width="84" height="52" rx="22" fill="#111119" stroke="#00f0ff" stroke-width="3.5"/>
+          <rect x="28" y="38" width="64" height="28" rx="12" fill="#09090e" stroke="#7c3aed" stroke-width="2"/>
+          <circle cx="44" cy="52" r="5" fill="#00f0ff"/>
+          <circle cx="76" cy="52" r="5" fill="#00f0ff"/>
+          <path d="M56,60 Q60,63 64,60" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-400 border-2 border-cyber-bg rounded-full animate-pulse"></span>
     </button>
   </div>
   
@@ -653,6 +684,6 @@
 
   <!-- Scripts externos desacoplados -->
   <script src="assets/js/projects-data.js"></script>
-  <script src="assets/js/app.js?v=4"></script>
+  <script src="assets/js/app.js?v=5"></script>
 </body>
 </html>
