@@ -600,15 +600,10 @@ if (aiChatClose && aiChatBox) {
 
 function formatAiText(text) {
   return text
-    // Convertir enlaces Markdown [texto](url) en <a> cliqueables
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, '<a href="$2" target="_blank" class="text-cyber-neon underline hover:text-sky-300">$1</a>')
-    // Convertir negritas **texto**
     .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
-    // Convertir código en línea `codigo`
     .replace(/`([^`]+)`/g, '<code class="font-mono text-[11px] bg-black/40 text-cyber-neon px-1 py-0.5 rounded">$1</code>')
-    // Convertir viñetas * al inicio de línea
     .replace(/^\*\s+/gm, '• ')
-    // Respetar saltos de línea
     .replace(/\n/g, '<br>');
 }
 
@@ -694,7 +689,7 @@ document.addEventListener('click', (e) => {
 });
 
 // =========================================================================
-// 6. MASCOTA INTERACTIVA (OJOS QUE SIGUEN EL CURSOR)
+// 6. MASCOTA INTERACTIVA (INICIA EN EL CENTRO Y SALTA A LA ESQUINA)
 // =========================================================================
 function initConsoleMascot() {
   const mascot = document.getElementById('console-mascot');
@@ -729,6 +724,7 @@ function initConsoleMascot() {
       mascot.classList.remove('is-corner');
     }
   });
+}
 
 // =========================================================================
 // 7. INICIALIZACIÓN
