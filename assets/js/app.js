@@ -722,9 +722,13 @@ function initConsoleMascot() {
   });
 
   mascot.addEventListener('click', () => {
-    runCommand('ayuda');
+    if (!mascot.classList.contains('is-corner')) {
+      mascot.classList.add('is-corner');
+      runCommand('ayuda');
+    } else {
+      mascot.classList.remove('is-corner');
+    }
   });
-}
 
 // =========================================================================
 // 7. INICIALIZACIÓN
